@@ -5,6 +5,11 @@ export type CaseImage = {
   alt: string;
 };
 
+export type CaseVideo = {
+  src: string;
+  caption: string;
+};
+
 export type CaseDecision = {
   id: string;
   title: string;
@@ -19,6 +24,7 @@ export type CaseStep = {
   summary: string;
   specNote: string;
   images?: CaseImage[];
+  videos?: CaseVideo[];
 };
 
 export type CaseMetric = {
@@ -34,7 +40,9 @@ export type Project = {
   status: "shipped" | "specification";
   pillar: "Systems" | "Clarity" | "Craft";
   title: string;
+  eyebrow?: string;
   subtitle: string;
+  clientLabel?: string;
   client: string;
   role: string;
   timeline: string;
@@ -44,6 +52,7 @@ export type Project = {
   specCode: string;
   tint: string;
   heroImage?: CaseImage;
+  introImages?: CaseImage[];
   problem: string;
   context: string;
   problemImages?: CaseImage[];
@@ -253,65 +262,190 @@ export const projects: Project[] = [
     status: "specification",
     pillar: "Clarity",
     title: "Museu Nacional d'Art de Catalunya",
-    subtitle: "Information architecture overhaul, tree-testing validation and interactive React/Tailwind prototype.",
-    client: "MNAC · Academic / UOC Honors",
+    eyebrow: "MSc UX Brief · UOC — Information Architecture (Honors) · 2025",
+    subtitle:
+      "Information architecture, conversational AI wayfinding, and coded React/Tailwind prototype for an interactive art-education platform—developed as an MSc UX brief at UOC (awarded Honors).",
+    clientLabel: "Brief",
+    client: "MNAC · UOC MSc Assignment",
     role: "Information Architect & UI/UX Designer",
     timeline: "4 Months",
-    year: "2024",
-    tools: ["Information Architecture", "Tree Testing", "Card Sorting", "Figma", "React", "Tailwind CSS"],
-    headlineResult: "Restructured taxonomy & interactive React/Tailwind prototype reducing visitor cognitive load",
+    year: "2025",
+    tools: [
+      "Information Architecture",
+      "Hybrid Card Sorting",
+      "UXTweak",
+      "Figma",
+      "React",
+      "Tailwind CSS",
+    ],
+    headlineResult:
+      "Role-adaptive 3-level taxonomy, Palau AI guide & live React/Tailwind prototype (Matrícula de Honor)",
     specCode: "IA-MNAC-02 // TAXONOMY-PROTO",
     tint: "#E2EEE7",
+    heroImage: {
+      src: "/images/work/mnac-information-architecture/hero.png",
+      width: 2560,
+      height: 1600,
+      alt: "Museu Nacional d'Art de Catalunya — Mobile companion interface with synchronized audio guide, transcript, and room wayfinding",
+    },
+    introImages: [
+      {
+        src: "/images/work/mnac-information-architecture/intro-01.png",
+        width: 1672,
+        height: 1045,
+        alt: "MNAC La Colección — Editorial art catalog experience displayed on iPad Pro",
+      },
+      {
+        src: "/images/work/mnac-information-architecture/intro-02.png",
+        width: 1672,
+        height: 1045,
+        alt: "MNAC Palau Nacional Montjuïc coordinates splash screen (41°22'06\"N · 1899)",
+      },
+    ],
     problem:
-      "Museum visitors, researchers, and educators faced a deep, institutional navigation tree built around internal departments rather than visitor intent—burying tickets, collections, and current exhibitions under ambiguous labels.",
+      "While MNAC holds one of Europe’s richest art collections—spanning Romanesque murals to Catalan Modernism—its institutional website splits content across eight corporate sections, leaving art students and teachers with fragmented, overly technical catalog records.",
     context:
-      "Developed within the MSc in UX at Universitat Oberta de Catalunya (awarded Matrícula de Honor in Information Architecture), combining rigorous IA research with a coded high-fidelity prototype.",
+      "Assigned as an academic design brief by Universitat Oberta de Catalunya (UOC) for the Information Architecture course within the MSc in Interaction Design & UX (awarded Matrícula de Honor / Honors). The brief challenged us to architect a mobile-first educational companion platform linked to MNAC’s official catalog for students and art educators—integrating thematic itineraries and natural-language AI assistance (Palau AI). Although the course strictly evaluated IA, taxonomy, and navigation logic rather than final visual design, I pushed the solution further into a high-craft interface and a live React + Tailwind prototype.",
+    problemImages: [
+      {
+        src: "/images/work/mnac-information-architecture/problem-01.png",
+        width: 1672,
+        height: 1045,
+        alt: "User Journey Map — Laura Prats (Art History Educator) creating and sharing thematic itineraries",
+      },
+      {
+        src: "/images/work/mnac-information-architecture/problem-02.png",
+        width: 1672,
+        height: 1045,
+        alt: "User Journey Map — Carlos López (Art History Student) facing mobile usability and curatorial jargon friction",
+      },
+    ],
     steps: [
       {
         index: "01",
         phase: "IA Audit & Heuristic Inventory",
-        title: "Mapping Institutional Debt",
+        title: "Mapping Institutional Complexity",
         summary:
-          "Catalogued existing nodes, depth levels, and nomenclature mismatches across visitor journeys (Plan a Visit, Explore Collection, Research).",
-        specNote: "DEPTH REDUCED: 5 LEVELS → 3 LEVELS",
+          "Audited MNAC’s eight existing sections (Visita, Colección, Exposiciones, Fin de Semana, Aprender, Comunidad, El Museo, +MNAC) to map depth bottlenecks and nomenclature gaps for students and art teachers.",
+        specNote: "8 SECTIONS AUDIT · DEPTH: 5 → 3 LEVELS",
+        images: [
+          {
+            src: "/images/work/mnac-information-architecture/step-01a.png",
+            width: 1672,
+            height: 1528,
+            alt: "Content Inventory — 12 core pedagogical and institutional assets restructured with action-oriented labels",
+          },
+          {
+            src: "/images/work/mnac-information-architecture/step-01b.png",
+            width: 1672,
+            height: 680,
+            alt: "Global Museum Benchmark — Navigation patterns analyzed across The British Museum, Musée du Louvre, and Spotify",
+          },
+        ],
       },
       {
         index: "02",
         phase: "Card Sorting & Tree Testing",
         title: "Mental-Model Alignment",
         summary:
-          "Validated category groupings and label clarity with target users, replacing institutional jargon with task-oriented entry points.",
-        specNote: "TASK-FIRST TAXONOMY",
+          "Validated category groupings and pedagogical taxonomy around student and educator mental models—replacing institutional labels with intuitive exploration by period, style, author, and room.",
+        specNote: "STUDENT & EDUCATOR TAXONOMY",
+        images: [
+          {
+            src: "/images/work/mnac-information-architecture/step-02a.png",
+            width: 1672,
+            height: 2502,
+            alt: "UXTweak Hybrid Card Sorting study specification and AAM/BMM agreement dendrograms",
+          },
+          {
+            src: "/images/work/mnac-information-architecture/step-02b.png",
+            width: 1672,
+            height: 1240,
+            alt: "Expanded 3-Level Hierarchical Taxonomy separating Public Main Menu from Private Role-Adaptive Meta-Navigation",
+          },
+        ],
       },
       {
         index: "03",
-        phase: "Structural Wireframing",
-        title: "Progressive Disclosure & Wayfinding",
+        phase: "Interaction Model & Wireframing",
+        title: "Dual-Track Wayfinding & Palau AI",
         summary:
-          "Designed a dual-track navigation system: rapid utility access (tickets, hours, map) paired with deep editorial discovery for artworks and authors.",
-        specNote: "DUAL-TRACK WAYFINDING",
+          "Architected an interactive learning flow connecting mobile-first museum wayfinding and thematic routes with enriched artwork records, synchronized transcripts, and natural-language Q&A (Palau AI).",
+        specNote: "WAYFINDING + CONVERSATIONAL IA",
+        images: [
+          {
+            src: "/images/work/mnac-information-architecture/step-03a.png",
+            width: 1672,
+            height: 1045,
+            alt: "Hand-drawn ideation sketches — Hidden lateral drawer, nested 300ms accordions, and teacher vs. student role modules",
+          },
+          {
+            src: "/images/work/mnac-information-architecture/step-03b.png",
+            width: 1672,
+            height: 1045,
+            alt: "Low-fidelity wireframes validating deep catalog exploration, dynamic Easy-Reading toggle, and role-based meta-navigation",
+          },
+        ],
       },
       {
         index: "04",
-        phase: "Coded Prototype",
-        title: "Interactive React + Tailwind Validation",
+        phase: "Beyond the Brief: Coded Prototype",
+        title: "High-Craft UI & React + Tailwind Validation",
         summary:
-          "Built a functional front-end prototype in React and Tailwind CSS to test real responsive behavior, keyboard navigation, and search filtering.",
-        specNote: "STACK: REACT + TAILWIND CSS",
+          "Exceeded the course’s wireframe-level deliverable by crafting a gallery-dark visual system and a functional React + Tailwind prototype to validate real search filtering, audio transcripts, and responsive behavior.",
+        specNote: "BEYOND THE BRIEF · REACT + TAILWIND CSS",
+        images: [
+          {
+            src: "/images/work/mnac-information-architecture/step-04a.png",
+            width: 1672,
+            height: 1045,
+            alt: "High-fidelity MNAC mobile showcase — Isometric floorplan wayfinding, Mil años de Arte hub, audio player, and Romanesque period guide",
+          },
+        ],
+        videos: [
+          {
+            src: "/videos/work/mnac-information-architecture/animacion-inicio.mp4",
+            caption: "01 · Montjuïc Entry & Splash Motion",
+          },
+          {
+            src: "/videos/work/mnac-information-architecture/inicio.mp4",
+            caption: "02 · Home Hub & Collection Discovery",
+          },
+          {
+            src: "/videos/work/mnac-information-architecture/menu-interactivo.mp4",
+            caption: "03 · Interactive Multi-Level Drawer",
+          },
+          {
+            src: "/videos/work/mnac-information-architecture/linea-tiempo.mp4",
+            caption: "04 · Historical Timeline Navigation",
+          },
+          {
+            src: "/videos/work/mnac-information-architecture/audio-guias.mp4",
+            caption: "05 · Audio Guides & Live Transcript",
+          },
+          {
+            src: "/videos/work/mnac-information-architecture/interaccion.mp4",
+            caption: "06 · Artwork Detail & Palau AI Interaction",
+          },
+        ],
       },
     ],
     decisions: [
       {
         id: "DEC-01",
-        title: "Intent-based top-level navigation",
-        rationale: "Visitors think in actions ('Visit', 'On View', 'Collection'), not museum departments.",
-        outcome: "Eliminated competing top-level items and clarified primary entry paths.",
+        title: "Companion learning taxonomy linked to official catalog",
+        rationale:
+          "Students and art teachers think in historical periods, thematic routes, and direct questions—not museum departments.",
+        outcome:
+          "Unified catalog exploration, room wayfinding, and Palau AI Q&A while preserving direct links to official MNAC records.",
       },
       {
         id: "DEC-02",
-        title: "Prototyping in code (React + Tailwind)",
-        rationale: "Static artboards cannot truly test faceted collection filtering or responsive IA breakpoints.",
-        outcome: "Usability sessions ran on a real browser interface with authentic interaction latency.",
+        title: "Pushing an IA course brief into high-craft UI & live code",
+        rationale:
+          "While the UOC brief only required IA and navigation logic, static diagrams alone cannot validate conversational filtering or mobile wayfinding.",
+        outcome:
+          "Delivered a functional React + Tailwind prototype that validated real interaction flows and earned Matrícula de Honor (Honors).",
       },
     ],
     metrics: [

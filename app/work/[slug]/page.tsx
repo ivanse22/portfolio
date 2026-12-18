@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Page } from "@/components/layout/Page";
 import { BlueprintDiagram } from "@/components/blocks/BlueprintDiagram";
+import { PhoneVideoGrid } from "@/components/blocks/PhoneVideoGrid";
 import { Rise } from "@/components/motion/Reveal";
 import { getProjectBySlug, projects } from "@/lib/projects";
 
@@ -58,7 +59,7 @@ export default async function CaseStudyPage({
 
           <div className="max-w-[920px] space-y-5">
             <p className="font-mono text-xs text-[var(--signal)]">
-              {project.client} · {project.year}
+              {project.eyebrow ?? `${project.client} · ${project.year}`}
             </p>
             <h1 className="text-[clamp(36px,5.6vw,80px)] font-semibold tracking-[-0.04em] leading-[0.96]">
               {project.title}
@@ -100,7 +101,9 @@ export default async function CaseStudyPage({
           <aside className="lg:col-span-4 lg:sticky lg:top-24 border-t border-[var(--line)] pt-6 space-y-6">
             <dl className="grid grid-cols-2 gap-y-5 gap-x-6 text-sm">
               <div>
-                <dt className="font-mono text-[11px] text-[var(--ink-3)]">Client</dt>
+                <dt className="font-mono text-[11px] text-[var(--ink-3)]">
+                  {project.clientLabel ?? "Client"}
+                </dt>
                 <dd className="font-medium mt-1">{project.client}</dd>
               </div>
               <div>
@@ -153,6 +156,27 @@ export default async function CaseStudyPage({
 
           {/* Main Narrative */}
           <div className="lg:col-span-8 space-y-20">
+            {/* Optional Intro Showcase Images (above 01 / Problem & Context) */}
+            {project.introImages && project.introImages.length > 0 && (
+              <Rise className="space-y-6">
+                {project.introImages.map((img) => (
+                  <div
+                    key={img.src}
+                    className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]"
+                  >
+                    <Image
+                      src={img.src}
+                      width={img.width}
+                      height={img.height}
+                      alt={img.alt}
+                      className="w-full h-auto block"
+                      sizes="(max-width: 1024px) 100vw, 836px"
+                    />
+                  </div>
+                ))}
+              </Rise>
+            )}
+
             {/* 01. Problem & Context (+ optional Problem Storytelling Images) */}
             <Rise className="space-y-6 pb-16 border-b border-[var(--line)]">
               <span id="problem" className="scroll-mt-24 font-mono text-xs text-[var(--signal)] block">
@@ -334,6 +358,12 @@ export default async function CaseStudyPage({
                             />
                           </div>
                         ))}
+                      </div>
+                    )}
+
+                    {step.videos && step.videos.length > 0 && (
+                      <div className="pt-2">
+                        <PhoneVideoGrid videos={step.videos} />
                       </div>
                     )}
                   </Rise>

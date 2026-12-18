@@ -47,7 +47,9 @@ export function ProjectPlate({ project, total }: { project: Project; total: numb
           <div className="space-y-5 pt-6 border-t border-[var(--line)]">
             <dl className="grid grid-cols-2 gap-y-4 gap-x-6 text-sm">
               <div>
-                <dt className="font-mono text-[11px] text-[var(--ink-3)]">Client</dt>
+                <dt className="font-mono text-[11px] text-[var(--ink-3)]">
+                  {project.clientLabel ?? "Client"}
+                </dt>
                 <dd className="font-medium mt-0.5">{project.client}</dd>
               </div>
               <div>
@@ -105,7 +107,7 @@ export function ProjectPlate({ project, total }: { project: Project; total: numb
                     width={project.heroImage.width}
                     height={project.heroImage.height}
                     alt={project.heroImage.alt}
-                    className="diagram-artifact w-full h-full object-cover"
+                    className="plate-photo w-full h-full object-cover"
                     sizes="(max-width: 1024px) 100vw, 58vw"
                   />
                 </div>
