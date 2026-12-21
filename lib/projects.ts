@@ -3,6 +3,7 @@ export type CaseImage = {
   width: number;
   height: number;
   alt: string;
+  video?: string;
 };
 
 export type CaseVideo = {
@@ -297,6 +298,7 @@ export const projects: Project[] = [
       },
       {
         src: "/images/work/mnac-information-architecture/intro-02.png",
+        video: "/videos/work/mnac-information-architecture/intro-obertura.mp4",
         width: 1672,
         height: 1045,
         alt: "MNAC Palau Nacional Montjuïc coordinates splash screen (41°22'06\"N · 1899)",

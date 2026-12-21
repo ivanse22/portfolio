@@ -164,14 +164,28 @@ export default async function CaseStudyPage({
                     key={img.src}
                     className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]"
                   >
-                    <Image
-                      src={img.src}
-                      width={img.width}
-                      height={img.height}
-                      alt={img.alt}
-                      className="w-full h-auto block"
-                      sizes="(max-width: 1024px) 100vw, 836px"
-                    />
+                    {img.video ? (
+                      <video
+                        src={img.video}
+                        poster={img.src}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-label={img.alt}
+                        className="w-full aspect-[16/10] object-cover block"
+                      />
+                    ) : (
+                      <Image
+                        src={img.src}
+                        width={img.width}
+                        height={img.height}
+                        alt={img.alt}
+                        className="w-full h-auto block"
+                        sizes="(max-width: 1024px) 100vw, 836px"
+                      />
+                    )}
                   </div>
                 ))}
               </Rise>
