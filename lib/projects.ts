@@ -480,8 +480,8 @@ export const projects: Project[] = [
     tint: "#F4E6DF",
     heroImage: {
       src: "/images/work/quadra-fintech-research/hero.png",
-      width: 2560,
-      height: 1600,
+      width: 2000,
+      height: 1250,
       alt: "Quadra — Mobile finance app showing real disposable balance for freelancers",
     },
     introImages: [
