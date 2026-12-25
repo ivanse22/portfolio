@@ -156,10 +156,11 @@ export default async function CaseStudyPage({
 
           {/* Main Narrative */}
           <div className="lg:col-span-8 space-y-20">
-            {/* Optional Intro Showcase Images (above 01 / Problem & Context) */}
-            {project.introImages && project.introImages.length > 0 && (
+            {/* Optional Intro Showcase Images & Videos (above 01 / Problem & Context) */}
+            {((project.introImages && project.introImages.length > 0) ||
+              (project.introVideos && project.introVideos.length > 0)) && (
               <Rise className="space-y-6">
-                {project.introImages.map((img) => (
+                {project.introImages?.map((img) => (
                   <div
                     key={img.src}
                     className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]"
@@ -188,6 +189,12 @@ export default async function CaseStudyPage({
                     )}
                   </div>
                 ))}
+
+                {project.introVideos && project.introVideos.length > 0 && (
+                  <div className="pt-2">
+                    <PhoneVideoGrid videos={project.introVideos} />
+                  </div>
+                )}
               </Rise>
             )}
 

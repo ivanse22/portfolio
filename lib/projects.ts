@@ -54,6 +54,7 @@ export type Project = {
   tint: string;
   heroImage?: CaseImage;
   introImages?: CaseImage[];
+  introVideos?: CaseVideo[];
   problem: string;
   context: string;
   problemImages?: CaseImage[];
@@ -463,72 +464,232 @@ export const projects: Project[] = [
     featured: true,
     status: "specification",
     pillar: "Craft",
-    title: "Quadra — Freelancer Fintech",
-    subtitle: "End-to-end UX research, JTBD synthesis, and product design for independent professionals' cashflow & taxes.",
-    client: "Quadra · MSc Thesis (TFM)",
-    role: "Product & UX Researcher / UI Designer",
-    timeline: "5 Months",
-    year: "2024",
-    tools: ["User Interviews", "JTBD", "Usability Testing", "Figma", "Design System"],
-    headlineResult: "Research-backed financial cockpit turning irregular freelance income into predictable tax & cashflow clarity",
+    title: "Quadra — Freelancer Financial Clarity",
+    eyebrow: "Master’s Thesis · UOC — MSc in Interaction Design & UX · 2026",
+    subtitle:
+      "A mobile finance app that shows freelancers how much money they can actually spend after taxes and social security.",
+    clientLabel: "Context",
+    client: "UOC Master’s Thesis",
+    role: "UX Researcher & Product Designer",
+    timeline: "4 Months",
+    year: "2026",
+    tools: ["User Research", "Card Sorting", "Tree Testing", "Usability Testing", "Figma · Web App"],
+    headlineResult:
+      "89% user confidence turning gross freelance payments into real spendable balance",
     specCode: "UXR-QDR-03 // FINTECH-TFM",
     tint: "#F4E6DF",
+    heroImage: {
+      src: "/images/work/quadra-fintech-research/hero.png",
+      width: 2560,
+      height: 1600,
+      alt: "Quadra — Mobile finance app showing real disposable balance for freelancers",
+    },
+    introImages: [
+      {
+        src: "/images/work/quadra-fintech-research/intro-01.png",
+        width: 1672,
+        height: 1164,
+        alt: "Quadra mobile app screens — Home balance, annual income comparison, and deduction breakdown",
+      },
+      {
+        src: "/images/work/quadra-fintech-research/intro-02.png",
+        width: 1672,
+        height: 1244,
+        alt: "Quadra Mis Ingresos screen showing net spendable balance and income distribution bar",
+      },
+    ],
+    introVideos: [
+      {
+        src: "/videos/work/quadra-fintech-research/quadra-intro.mp4",
+        caption: "01 · Onboarding & Brand Intro",
+      },
+      {
+        src: "/videos/work/quadra-fintech-research/home-quadra.mp4",
+        caption: "02 · Home & Real Disposable Balance",
+      },
+      {
+        src: "/videos/work/quadra-fintech-research/mis-ingresos.mp4",
+        caption: "03 · Income Breakdown & Deductions",
+      },
+      {
+        src: "/videos/work/quadra-fintech-research/pagar-pila.mp4",
+        caption: "04 · Social Security (PILA) Flow",
+      },
+      {
+        src: "/videos/work/quadra-fintech-research/proyectar-renta.mp4",
+        caption: "05 · Tax Reserve & Projection",
+      },
+      {
+        src: "/videos/work/quadra-fintech-research/mi-ano.mp4",
+        caption: "06 · Annual Overview & Cashflow",
+      },
+    ],
     problem:
-      "Independent workers juggle volatile income, multi-currency invoices, and opaque quarterly tax obligations using disconnected spreadsheets and generic banking apps built for salaried employees.",
+      "Most freelancers don’t know how much of a client payment is really theirs to spend. Taxes and mandatory contributions are scattered across confusing portals built for accountants, not independent workers.",
     context:
-      "Master's Thesis (TFM) focused on grounding a zero-to-one fintech product in empirical user research, behavioral archetypes, and iterative usability testing.",
+      "Built as my Master’s Thesis at Universitat Oberta de Catalunya (UOC). I designed and tested a mobile-first web app for independent workers in Colombia that turns every incoming payment into one clear number: what’s actually safe to spend.",
     steps: [
       {
         index: "01",
-        phase: "Generative Research",
-        title: "Interviews, Archetypes & JTBD",
+        phase: "Discovery & Research",
+        title: "Understanding the Stress",
         summary:
-          "Conducted qualitative interviews and surveys with freelancers to map emotional triggers around invoicing, tax anxiety, and liquidity forecasting.",
-        specNote: "QUAL + QUANT DISCOVERY",
+          "I combined industry research, competitor analysis, 6 interviews, and a survey of 15 freelancers to map how they handle irregular income, tax anxiety, and monthly deductions. This shaped two core personas—Valentina and Mateo—along with her journey map and empathy map.",
+        specNote: "6 INTERVIEWS · 15 SURVEY RESPONSES",
+        images: [
+          {
+            src: "/images/work/quadra-fintech-research/step-01a.png",
+            width: 1672,
+            height: 1045,
+            alt: "User Persona Valentina Torres and User Persona Mateo Ramírez",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-01b.png",
+            width: 1672,
+            height: 1045,
+            alt: "Affinity Map behavioral clusters and Valentina Torres User Journey Map",
+          },
+        ],
       },
       {
         index: "02",
-        phase: "Problem Framing & Flows",
-        title: "Automated Tax & Cashflow Buckets",
+        phase: "Information Architecture",
+        title: "Organizing Around Real Questions",
         summary:
-          "Translated insights into a core product loop: every incoming payment automatically previews net spendable income vs. reserved tax provisions.",
-        specNote: "NET-FIRST BALANCE ARCHITECTURE",
+          "I ran two card sorting studies (10 participants) and a tree test (14 participants) to see where users naturally look for payments, taxes, and social security. Heatmaps showed confusion around tax reserves and contributions, so I restructured the menu before moving to UI.",
+        specNote: "CARD SORTING (n=10) · TREE TESTING (n=14)",
+        images: [
+          {
+            src: "/images/work/quadra-fintech-research/step-02a.png",
+            width: 1672,
+            height: 1045,
+            alt: "Card Sorting Study A and Study B comparison and dendrograms",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-02b.png",
+            width: 1672,
+            height: 1045,
+            alt: "Tree Testing task success vs. directness and first-click heatmap",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-02c.png",
+            width: 1672,
+            height: 1197,
+            alt: "Quadra Sitemap v1 vs. refactored Sitemap v2",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-02d.png",
+            width: 1672,
+            height: 1045,
+            alt: "Core interaction flows for understanding disposable income and paying contributions",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-02e.png",
+            width: 1672,
+            height: 1045,
+            alt: "Lean UX Canvas consolidating hypotheses, assumptions, and validation metrics",
+          },
+        ],
       },
       {
         index: "03",
-        phase: "Interface & System Craft",
-        title: "High-Precision Financial UI",
+        phase: "Product & UI Design",
+        title: "One Clear Number First",
         summary:
-          "Designed a calm, tabular-numeral interface with scannable ledger cards, invoice states, and zero-jargon tax projections.",
-        specNote: "TABULAR NUMS · AA CONTRAST",
+          "I built a high-fidelity mobile web app centered on a single headline figure: your real available balance. Every payment shows a live preview of deductions, plain-language explanations right inside the flow, and an optional dark mode—keeping accounting terms out of the way until users ask for details.",
+        specNote: "MOBILE WEB APP · PLAIN LANGUAGE · DARK MODE",
+        images: [
+          {
+            src: "/images/work/quadra-fintech-research/step-03a.png",
+            width: 1672,
+            height: 1045,
+            alt: "Color tokens, typography scale, and WCAG accessibility contrast verification",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-03b.png",
+            width: 1672,
+            height: 1045,
+            alt: "High-fidelity app screens — Home balance, payment registration, deduction breakdown, and tax reserve",
+          },
+        ],
       },
       {
         index: "04",
-        phase: "Usability Testing",
-        title: "Task Validation & Iteration",
+        phase: "Usability Testing & Iteration",
+        title: "Testing, Fixing & Refining",
         summary:
-          "Evaluated critical flows (creating an invoice, checking quarterly tax exposure, reconciling expenses) and refined micro-copy where financial terms caused hesitation.",
-        specNote: "ITERATIVE USABILITY LOOP",
+          "I ran remote usability tests with 13 freelancers in Maze. Adding income (6.7/7) and paying social security (6.6/7) were effortless, but finding the tax reserve (5.2/7) and Home density caused friction. I used those findings to design a cleaner second version.",
+        specNote: "MAZE TESTING (n=13) · v1 → v2 REDESIGN",
+        images: [
+          {
+            src: "/images/work/quadra-fintech-research/step-04a.png",
+            width: 1672,
+            height: 1045,
+            alt: "Maze usability task completion and perceived ease comparison (n=13)",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-04b.png",
+            width: 1672,
+            height: 1045,
+            alt: "Problem prioritization matrix and v1 to v2 traceability table",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-04c.png",
+            width: 1672,
+            height: 1045,
+            alt: "Before and after v1 to v2 redesign of the Home screen and payment flow",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-04d.png",
+            width: 1672,
+            height: 1045,
+            alt: "v2 improvements for social security visibility, tax reserve clarity, and inline education",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/post-01.png",
+            width: 1672,
+            height: 1045,
+            alt: "Task performance summary and SUS-adapted satisfaction results showing 89% user confidence",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/post-02.png",
+            width: 1672,
+            height: 1045,
+            alt: "Qualitative user feedback synthesis from open-ended Maze usability responses",
+          },
+        ],
       },
     ],
     decisions: [
       {
         id: "DEC-01",
-        title: "'Real Spendable' as the primary hero number",
-        rationale: "Raw bank balances mislead freelancers into overspending money owed to taxes.",
-        outcome: "Users immediately understood their true liquidity without mental math.",
+        title: "Lead with spendable money, not gross balance",
+        rationale:
+          "Seeing a full bank balance tricks freelancers into spending money already owed to taxes.",
+        outcome:
+          "The Home screen puts available balance front and center, with the math tucked behind a simple “See breakdown” button.",
       },
       {
         id: "DEC-02",
-        title: "Plain-language fiscal timeline",
-        rationale: "Accounting terminology caused drop-off during early wireframe tests.",
-        outcome: "Replaced jargon with progressive explanations and visual deadline markers.",
+        title: "Explain tax terms inside the flow",
+        rationale:
+          "Heavy tax jargon makes people anxious and pushes them to abandon forms halfway through.",
+        outcome:
+          "Added short, everyday explanations right where deductions appear so users understand without leaving the task.",
+      },
+      {
+        id: "DEC-03",
+        title: "Simplify v2 based on real user friction",
+        rationale:
+          "Testing showed the Home felt crowded and the tax reserve was harder to spot (5.2/7).",
+        outcome:
+          "Streamlined the Home, moved social security payments up, and renamed the tax reserve with clear progress bars.",
       },
     ],
     metrics: [
-      { value: "TFM", label: "Master's Thesis in UX & Product Design (UOC)", spec: "RESEARCH-LED" },
-      { value: "3 Flows", label: "Invoicing, Tax Reserve & Cashflow Forecast validated", spec: "END-TO-END" },
-      { value: "AA+", label: "Accessible financial data density & tabular typography", spec: "UI CRAFT" },
+      { value: "89%", label: "Felt confident using the app (rated 5/5, n=13)", spec: "USABILITY SUS" },
+      { value: "6.7/7", label: "Ease of adding income (6.6/7 for social security)", spec: "TASK EASE" },
+      { value: "v1→v2", label: "Redesigned directly from real usability findings", spec: "ITERATION" },
     ],
     diagramType: "fintech-flow",
   },
