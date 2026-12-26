@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useLocale } from "@/lib/i18n";
 
 export function BlueprintFooter() {
   const [copied, setCopied] = useState(false);
+  const { locale } = useLocale();
+  const isEs = locale === "es";
 
   const copyEmail = async () => {
     try {
@@ -23,11 +26,22 @@ export function BlueprintFooter() {
           {/* Left block: Call to action */}
           <div className="lg:col-span-7 space-y-6">
             <p className="font-mono text-xs text-[var(--signal)]">
-              Available for Senior UI/UX &amp; Design Systems roles
+              {isEs
+                ? "Disponible para roles Senior UI/UX y Design Systems"
+                : "Available for Senior UI/UX & Design Systems roles"}
             </p>
             <h2 className="text-[clamp(34px,5vw,68px)] font-semibold leading-[0.96] tracking-[-0.035em] max-w-[16ch]">
-              Let’s build something{" "}
-              <span className="voice-serif font-normal">considered</span> and scalable.
+              {isEs ? (
+                <>
+                  Construyamos algo{" "}
+                  <span className="voice-serif font-normal">cuidado</span> y escalable.
+                </>
+              ) : (
+                <>
+                  Let’s build something{" "}
+                  <span className="voice-serif font-normal">considered</span> and scalable.
+                </>
+              )}
             </h2>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
@@ -35,12 +49,18 @@ export function BlueprintFooter() {
                 onClick={copyEmail}
                 className="bp-btn bp-btn--primary cursor-pointer"
               >
-                <span>{copied ? "Copied: ivan.se22@gmail.com" : "ivan.se22@gmail.com"}</span>
+                <span>
+                  {copied
+                    ? isEs
+                      ? "Copiado: ivan.se22@gmail.com"
+                      : "Copied: ivan.se22@gmail.com"
+                    : "ivan.se22@gmail.com"}
+                </span>
                 <span className="bp-btn__icon">{copied ? "✓" : "⧉"}</span>
               </button>
 
               <Link href="/cv" className="bp-btn bp-btn--ghost">
-                <span>Resume / CV</span>
+                <span>{isEs ? "Hoja de vida / CV" : "Resume / CV"}</span>
                 <span className="bp-btn__icon">→</span>
               </Link>
             </div>
@@ -49,33 +69,37 @@ export function BlueprintFooter() {
           {/* Right block: Navigation & external channels */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-8 text-sm">
             <div className="space-y-3">
-              <div className="font-mono text-xs text-[var(--ink-3)]">Navigation</div>
+              <div className="font-mono text-xs text-[var(--ink-3)]">
+                {isEs ? "Navegación" : "Navigation"}
+              </div>
               <ul className="space-y-2.5 text-[var(--ink-2)]">
                 <li>
                   <Link href="/" className="hover:text-[var(--ink)] transition-colors">
-                    Home
+                    {isEs ? "Inicio" : "Home"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/work" className="hover:text-[var(--ink)] transition-colors">
-                    Selected Work
+                    {isEs ? "Proyectos seleccionados" : "Selected Work"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/about" className="hover:text-[var(--ink)] transition-colors">
-                    About &amp; Experience
+                    {isEs ? "Sobre mí y experiencia" : "About & Experience"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/cv" className="hover:text-[var(--ink)] transition-colors">
-                    Printable CV
+                    {isEs ? "CV imprimible" : "Printable CV"}
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div className="space-y-3">
-              <div className="font-mono text-xs text-[var(--ink-3)]">Connect</div>
+              <div className="font-mono text-xs text-[var(--ink-3)]">
+                {isEs ? "Conectar" : "Connect"}
+              </div>
               <ul className="space-y-2.5 text-[var(--ink-2)]">
                 <li>
                   <a
@@ -102,7 +126,7 @@ export function BlueprintFooter() {
                     href="mailto:ivan.se22@gmail.com"
                     className="hover:text-[var(--ink)] transition-colors"
                   >
-                    Email ↗
+                    {isEs ? "Correo ↗" : "Email ↗"}
                   </a>
                 </li>
                 <li className="pt-2 font-mono text-xs text-[var(--ink-3)]">
@@ -115,10 +139,22 @@ export function BlueprintFooter() {
 
         {/* Bottom colophon */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[var(--ink-3)]">
-          <span>© {new Date().getFullYear()} Ivan Sierra — UI/UX &amp; Experience Designer</span>
           <span>
-            Shortcuts: press <strong className="text-[var(--ink-2)]">G</strong> for 12-col grid ·{" "}
-            <strong className="text-[var(--ink-2)]">T</strong> for dark theme
+            © {new Date().getFullYear()} Ivan Sierra —{" "}
+            {isEs ? "Diseñador UI/UX y de Experiencia" : "UI/UX & Experience Designer"}
+          </span>
+          <span>
+            {isEs ? (
+              <>
+                Atajos: presiona <strong className="text-[var(--ink-2)]">G</strong> para grilla de
+                12 cols · <strong className="text-[var(--ink-2)]">T</strong> para tema oscuro
+              </>
+            ) : (
+              <>
+                Shortcuts: press <strong className="text-[var(--ink-2)]">G</strong> for 12-col
+                grid · <strong className="text-[var(--ink-2)]">T</strong> for dark theme
+              </>
+            )}
           </span>
         </div>
       </div>

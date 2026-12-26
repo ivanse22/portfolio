@@ -26,7 +26,7 @@ function PhoneVideoCard({ video }: { video: CaseVideo }) {
           }
         }
       },
-      { rootMargin: "320px 0px" },
+      { rootMargin: "200px 0px" },
     );
 
     loadObserver.observe(el);

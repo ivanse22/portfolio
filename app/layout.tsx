@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { BlueprintHUD } from "@/components/layout/BlueprintHUD";
 import { CursorLabel } from "@/components/interaction/CursorLabel";
+import { LocaleProvider } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,9 +23,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body className="min-h-dvh flex flex-col">
-        <BlueprintHUD />
-        {children}
-        <CursorLabel />
+        <LocaleProvider>
+          <BlueprintHUD />
+          {children}
+          <CursorLabel />
+        </LocaleProvider>
       </body>
     </html>
   );

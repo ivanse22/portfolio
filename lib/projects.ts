@@ -3,6 +3,11 @@ export type CaseImage = {
   width: number;
   height: number;
   alt: string;
+  caption?: string;
+  placeholder?: {
+    title: string;
+    spec: string;
+  };
   video?: string;
 };
 
@@ -56,6 +61,7 @@ export type Project = {
   introImages?: CaseImage[];
   introBento?: "quadra-components";
   introVideos?: CaseVideo[];
+  problemFirst?: boolean;
   problem: string;
   context: string;
   problemImages?: CaseImage[];
@@ -128,6 +134,7 @@ export const projects: Project[] = [
       },
       rightTop: {
         src: "/images/work/cj-design-system/bento-right-top.gif",
+        video: "/videos/work/cj-design-system/bento-right-top.mp4",
         width: 1024,
         height: 611,
         alt: "Interactive spacing and token inspection",
@@ -487,6 +494,17 @@ export const projects: Project[] = [
     },
     introImages: [
       {
+        src: "placeholder://quadra-equation",
+        width: 1672,
+        height: 560,
+        alt: "Placeholder — The Product in One Equation visual breakdown",
+        caption: "Conceptual overview — Turning gross client payments into one safe-to-spend balance",
+        placeholder: {
+          title: "THE PRODUCT IN ONE EQUATION",
+          spec: "Visual diagram: Gross Income ($5.000.000) − PILA & Tax Reserve ($1.130.440) = Real Spendable ($3.869.560) · Recommended 1672 × 560 (or 836 × 280)",
+        },
+      },
+      {
         src: "/images/work/quadra-fintech-research/intro-01.png",
         width: 1672,
         height: 1164,
@@ -500,6 +518,7 @@ export const projects: Project[] = [
       },
     ],
     introBento: "quadra-components",
+    problemFirst: true,
     introVideos: [
       {
         src: "/videos/work/quadra-fintech-research/quadra-intro.mp4",
@@ -536,20 +555,33 @@ export const projects: Project[] = [
         phase: "Discovery & Research",
         title: "Understanding the Stress",
         summary:
-          "I combined industry research, competitor analysis, 6 interviews, and a survey of 15 freelancers to map how they handle irregular income, tax anxiety, and monthly deductions. This shaped two core personas—Valentina and Mateo—along with her journey map and empathy map.",
+          "The core stress wasn’t paying taxes—it was never knowing how much money in the bank was actually safe to spend. Combining 6 interviews and a 15-freelancer survey, I mapped irregular income cycles and deduction anxiety into two behavioral personas (Valentina & Mateo) and an end-to-end journey.",
         specNote: "6 INTERVIEWS · 15 SURVEY RESPONSES",
         images: [
+          {
+            src: "placeholder://quadra-insights",
+            width: 1672,
+            height: 720,
+            alt: "Placeholder — 3 Key Research Insights summary cards",
+            caption: "Discovery synthesis — Core behavioral pain points before diving into full personas",
+            placeholder: {
+              title: "3 KEY RESEARCH INSIGHTS",
+              spec: "3 clean insight cards pairing real user quotes with survey stats (e.g., manual tax estimation, PILA portal friction, fear of overspending) · Recommended 1672 × 720 (or 836 × 360)",
+            },
+          },
           {
             src: "/images/work/quadra-fintech-research/step-01a.png",
             width: 1672,
             height: 1045,
             alt: "User Persona Valentina Torres and User Persona Mateo Ramírez",
+            caption: "01a · Behavioral personas contrasting variable freelance cashflow vs. fixed-retainer obligations",
           },
           {
             src: "/images/work/quadra-fintech-research/step-01b.png",
             width: 1672,
             height: 1045,
             alt: "Affinity Map behavioral clusters and Valentina Torres User Journey Map",
+            caption: "01b · Affinity clusters & Valentina’s journey pinpointing peak anxiety at payout and PILA deadlines",
           },
         ],
       },
@@ -558,7 +590,7 @@ export const projects: Project[] = [
         phase: "Information Architecture",
         title: "Organizing Around Real Questions",
         summary:
-          "I ran two card sorting studies (10 participants) and a tree test (14 participants) to see where users naturally look for payments, taxes, and social security. Heatmaps showed confusion around tax reserves and contributions, so I restructured the menu before moving to UI.",
+          "Freelancers naturally looked for social security (PILA) inside Income rather than in a separate tax menu. Two card sorting studies (n=10) and a tree test (n=14) exposed naming confusion around tax reserves, driving a full sitemap refactor before high-fidelity UI.",
         specNote: "CARD SORTING (n=10) · TREE TESTING (n=14)",
         images: [
           {
@@ -566,30 +598,35 @@ export const projects: Project[] = [
             width: 1672,
             height: 1045,
             alt: "Card Sorting Study A and Study B comparison and dendrograms",
+            caption: "02a · Card sorting dendrograms (n=10) showing how freelancers mentally group payouts and contributions",
           },
           {
             src: "/images/work/quadra-fintech-research/step-02b.png",
             width: 1672,
             height: 1045,
             alt: "Tree Testing task success vs. directness and first-click heatmap",
+            caption: "02b · Tree test first-click heatmaps (n=14) revealing navigation friction on tax reserves",
           },
           {
             src: "/images/work/quadra-fintech-research/step-02c.png",
             width: 1672,
             height: 1197,
             alt: "Quadra Sitemap v1 vs. refactored Sitemap v2",
+            caption: "02c · Sitemap v1 → v2: flattened 4-tab hierarchy aligned to everyday user questions",
           },
           {
             src: "/images/work/quadra-fintech-research/step-02d.png",
             width: 1672,
             height: 1045,
             alt: "Core interaction flows for understanding disposable income and paying contributions",
+            caption: "02d · Primary task flows for checking real disposable balance and paying social security",
           },
           {
             src: "/images/work/quadra-fintech-research/step-02e.png",
             width: 1672,
             height: 1045,
             alt: "Lean UX Canvas consolidating hypotheses, assumptions, and validation metrics",
+            caption: "02e · Lean UX Canvas consolidating core hypotheses, risks, and validation metrics",
           },
         ],
       },
@@ -598,7 +635,7 @@ export const projects: Project[] = [
         phase: "Product & UI Design",
         title: "One Clear Number First",
         summary:
-          "I built a high-fidelity mobile web app centered on a single headline figure: your real available balance. Every payment shows a live preview of deductions, plain-language explanations right inside the flow, and an optional dark mode—keeping accounting terms out of the way until users ask for details.",
+          "To eliminate mental math, every screen leads with one figure: your real spendable balance. I designed a high-contrast mobile web app with live deduction previews, inline plain-language explanations, and an optional dark mode—keeping accounting jargon tucked behind progressive disclosure.",
         specNote: "MOBILE WEB APP · PLAIN LANGUAGE · DARK MODE",
         images: [
           {
@@ -606,12 +643,14 @@ export const projects: Project[] = [
             width: 1672,
             height: 1045,
             alt: "Color tokens, typography scale, and WCAG accessibility contrast verification",
+            caption: "03a · Quadra DS v2 color tokens, tabular typography scale, and WCAG contrast checks",
           },
           {
             src: "/images/work/quadra-fintech-research/step-03b.png",
             width: 1672,
             height: 1045,
             alt: "High-fidelity app screens — Home balance, payment registration, deduction breakdown, and tax reserve",
+            caption: "03b · High-fidelity mobile screens: disposable Home, live payout calculator, and tax reserve",
           },
         ],
       },
@@ -620,7 +659,7 @@ export const projects: Project[] = [
         phase: "Usability Testing & Iteration",
         title: "Testing, Fixing & Refining",
         summary:
-          "I ran remote usability tests with 13 freelancers in Maze. Adding income (6.7/7) and paying social security (6.6/7) were effortless, but finding the tax reserve (5.2/7) and Home density caused friction. I used those findings to design a cleaner second version.",
+          "Remote Maze testing (n=13) showed 100% completion on logging income (6.7/7 ease), yet 0% took the expected route to pay PILA and users flagged Home density. Those findings drove v2: elevating ‘Pagar PILA’ to the hero, simplifying Home hierarchy, and clarifying tax-reserve copy.",
         specNote: "MAZE TESTING (n=13) · v1 → v2 REDESIGN",
         images: [
           {
@@ -628,36 +667,53 @@ export const projects: Project[] = [
             width: 1672,
             height: 1045,
             alt: "Maze usability task completion and perceived ease comparison (n=13)",
+            caption: "04a · Maze task performance (n=13): effortless payout logging (6.7/7) vs. lower tax-reserve ease (5.2/7)",
           },
           {
             src: "/images/work/quadra-fintech-research/step-04b.png",
             width: 1672,
             height: 1045,
             alt: "Problem prioritization matrix and v1 to v2 traceability table",
+            caption: "04b · Issue prioritization matrix & v1 → v2 traceability connecting test friction to fixes",
+          },
+          {
+            src: "placeholder://quadra-v1-v2-callouts",
+            width: 1672,
+            height: 1045,
+            alt: "Placeholder — Annotated v1 vs v2 UI comparison with numbered callouts",
+            caption: "04c-alt · Visual summary of the 3 highest-impact changes validated in v2",
+            placeholder: {
+              title: "ANNOTATED v1 → v2 CALLOUTS",
+              spec: "Side-by-side Home v1 vs. Home v2 mockups with 3 numbered pins: ① Reduced Home density, ② Direct 'Pagar PILA' hero CTA, ③ Clearer inline reserve copy · 1672 × 1045",
+            },
           },
           {
             src: "/images/work/quadra-fintech-research/step-04c.png",
             width: 1672,
             height: 1045,
             alt: "Before and after v1 to v2 redesign of the Home screen and payment flow",
+            caption: "04c · Before & after screens across Home density and payment confirmation",
           },
           {
             src: "/images/work/quadra-fintech-research/step-04d.png",
             width: 1672,
             height: 1045,
             alt: "v2 improvements for social security visibility, tax reserve clarity, and inline education",
+            caption: "04d · v2 refinements: direct PILA visibility, clearer reserve naming, and inline microcopy",
           },
           {
             src: "/images/work/quadra-fintech-research/post-01.png",
             width: 1672,
             height: 1045,
             alt: "Task performance summary and SUS-adapted satisfaction results showing 89% user confidence",
+            caption: "04e · Post-test satisfaction & SUS-adapted confidence results (89% positive score)",
           },
           {
             src: "/images/work/quadra-fintech-research/post-02.png",
             width: 1672,
             height: 1045,
             alt: "Qualitative user feedback synthesis from open-ended Maze usability responses",
+            caption: "04f · Qualitative Maze feedback synthesis validating plain-language financial clarity",
           },
         ],
       },

@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocale } from "@/lib/i18n";
 
 export function BlueprintHUD() {
   const pathname = usePathname();
+  const { locale, toggleLocale } = useLocale();
   const [gridOn, setGridOn] = useState(false);
   const [dark, setDark] = useState(false);
 
@@ -36,10 +38,12 @@ export function BlueprintHUD() {
     });
   };
 
+  const isEs = locale === "es";
+
   const navItems = [
-    { href: "/work", label: "Work" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
+    { href: "/work", label: isEs ? "Proyectos" : "Work" },
+    { href: "/about", label: isEs ? "Sobre mí" : "About" },
+    { href: "/contact", label: isEs ? "Contacto" : "Contact" },
   ];
 
   return (
@@ -79,7 +83,7 @@ export function BlueprintHUD() {
             </span>
             <span className="text-[var(--ink)] font-semibold">Ivan Sierra</span>
             <span className="hidden sm:inline text-[var(--ink-3)] font-normal">
-              — UI/UX &amp; Systems
+              — {isEs ? "UI/UX y Sistemas" : "UI/UX & Systems"}
             </span>
           </Link>
 
@@ -125,16 +129,32 @@ export function BlueprintHUD() {
               type="button"
               onClick={toggleTheme}
               className="px-2.5 py-1 rounded-[2px] font-mono text-[11px] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] bg-[var(--surface)] transition-colors cursor-pointer"
-              title="Switch light/dark theme (Shortcut: T)"
+              title={isEs ? "Cambiar tema claro/oscuro (Atajo: T)" : "Switch light/dark theme (Shortcut: T)"}
             >
-              {dark ? "Light" : "Dark"}
+              {dark ? (isEs ? "Claro" : "Light") : isEs ? "Oscuro" : "Dark"}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLocale}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] font-mono text-[11px] border border-[var(--line)] bg-[var(--surface)] transition-colors cursor-pointer"
+              title={isEs ? "Switch language to English" : "Cambiar idioma a Español"}
+              aria-label={isEs ? "Switch language to English" : "Cambiar idioma a Español"}
+            >
+              <span className={!isEs ? "text-[var(--ink)] font-semibold" : "text-[var(--ink-3)]"}>
+                EN
+              </span>
+              <span className="text-[var(--ink-3)]">/</span>
+              <span className={isEs ? "text-[var(--ink)] font-semibold" : "text-[var(--ink-3)]"}>
+                ES
+              </span>
             </button>
 
             <Link
               href="/cv"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[3px] text-xs font-medium bg-[var(--ink)] text-[var(--bg)] hover:bg-[var(--signal)] hover:text-white transition-colors"
             >
-              <span>Resume / CV</span>
+              <span>{isEs ? "Hoja de vida / CV" : "Resume / CV"}</span>
               <span className="font-mono text-[11px]">→</span>
             </Link>
           </div>
