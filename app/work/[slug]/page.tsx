@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Page } from "@/components/layout/Page";
 import { BlueprintDiagram } from "@/components/blocks/BlueprintDiagram";
 import { PhoneVideoGrid } from "@/components/blocks/PhoneVideoGrid";
+import { QuadraComponentBento } from "@/components/blocks/QuadraComponentBento";
 import { Rise } from "@/components/motion/Reveal";
 import { getProjectBySlug, projects } from "@/lib/projects";
 
@@ -158,34 +159,38 @@ export default async function CaseStudyPage({
           <div className="lg:col-span-8 space-y-20">
             {/* Optional Intro Showcase Images & Videos (above 01 / Problem & Context) */}
             {((project.introImages && project.introImages.length > 0) ||
+              project.introBento ||
               (project.introVideos && project.introVideos.length > 0)) && (
               <Rise className="space-y-6">
-                {project.introImages?.map((img) => (
-                  <div
-                    key={img.src}
-                    className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]"
-                  >
-                    {img.video ? (
-                      <video
-                        src={img.video}
-                        poster={img.src}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        aria-label={img.alt}
-                        className="w-full aspect-[16/10] object-cover block"
-                      />
-                    ) : (
-                      <Image
-                        src={img.src}
-                        width={img.width}
-                        height={img.height}
-                        alt={img.alt}
-                        className="w-full h-auto block"
-                        sizes="(max-width: 1024px) 100vw, 836px"
-                      />
+                {project.introImages?.map((img, idx) => (
+                  <div key={img.src} className="space-y-6">
+                    <div className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]">
+                      {img.video ? (
+                        <video
+                          src={img.video}
+                          poster={img.src}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                          aria-label={img.alt}
+                          className="w-full aspect-[16/10] object-cover block"
+                        />
+                      ) : (
+                        <Image
+                          src={img.src}
+                          width={img.width}
+                          height={img.height}
+                          alt={img.alt}
+                          className="w-full h-auto block"
+                          sizes="(max-width: 1024px) 100vw, 836px"
+                        />
+                      )}
+                    </div>
+
+                    {idx === 0 && project.introBento === "quadra-components" && (
+                      <QuadraComponentBento />
                     )}
                   </div>
                 ))}

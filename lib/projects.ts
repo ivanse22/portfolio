@@ -54,6 +54,7 @@ export type Project = {
   tint: string;
   heroImage?: CaseImage;
   introImages?: CaseImage[];
+  introBento?: "quadra-components";
   introVideos?: CaseVideo[];
   problem: string;
   context: string;
@@ -498,6 +499,7 @@ export const projects: Project[] = [
         alt: "Quadra Mis Ingresos screen showing net spendable balance and income distribution bar",
       },
     ],
+    introBento: "quadra-components",
     introVideos: [
       {
         src: "/videos/work/quadra-fintech-research/quadra-intro.mp4",
