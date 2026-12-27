@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Page } from "@/components/layout/Page";
-import { HeroExplorations } from "@/components/blocks/HeroExplorations";
+import { HomeHero } from "@/components/blocks/HomeHero";
 import { ProjectPlate } from "@/components/blocks/ProjectPlate";
 import { Reveal, Rise } from "@/components/motion/Reveal";
 import { projects } from "@/lib/projects";
@@ -54,8 +54,8 @@ export function HomeView() {
 
   return (
     <Page>
-      {/* ——— HERO EXPLORATIONS (branch: explore/hero-home) ——— */}
-      <HeroExplorations />
+      {/* ——— HERO ——— */}
+      <HomeHero />
 
       {/* ——— SELECTED WORK ——— */}
       <section
