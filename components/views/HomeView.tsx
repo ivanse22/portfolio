@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Page } from "@/components/layout/Page";
+import { HeroExplorations } from "@/components/blocks/HeroExplorations";
 import { ProjectPlate } from "@/components/blocks/ProjectPlate";
 import { Reveal, Rise } from "@/components/motion/Reveal";
 import { projects } from "@/lib/projects";
@@ -14,20 +15,6 @@ export function HomeView() {
   const localized = getLocalizedProjects(projects, locale);
   const featured = localized.filter((p) => p.featured);
   const archive = localized.filter((p) => !p.featured);
-
-  const metaStats = isEs
-    ? [
-        { k: "Rol actual", v: "UI Designer en Twilio" },
-        { k: "Experiencia", v: "+13 años en productos digitales" },
-        { k: "Educación", v: "Máster UX (UOC) · Matrícula de Honor en AI" },
-        { k: "Enfoque", v: "Design Systems · AI · UI Craft" },
-      ]
-    : [
-        { k: "Current role", v: "UI Designer at Twilio" },
-        { k: "Experience", v: "13+ years in digital products" },
-        { k: "Education", v: "MSc UX (UOC) · Honors in IA" },
-        { k: "Focus", v: "Design Systems · IA · UI Craft" },
-      ];
 
   const pillars = isEs
     ? [
@@ -67,92 +54,8 @@ export function HomeView() {
 
   return (
     <Page>
-      {/* ——— HERO ——— */}
-      <section className="px-[var(--pad-x)] pt-16 pb-14 md:pt-24 md:pb-20">
-        <div className="max-w-[1360px] mx-auto">
-          <Rise className="inline-flex items-center gap-2.5 font-mono text-xs text-[var(--ink-2)] mb-8">
-            <span className="relative flex w-2 h-2">
-              <span className="absolute inset-0 rounded-full bg-[var(--ok)] animate-ping opacity-40" />
-              <span className="relative w-2 h-2 rounded-full bg-[var(--ok)]" />
-            </span>
-            <span>
-              {isEs
-                ? "Disponible para proyectos · Bogotá (GMT-5) · Remoto"
-                : "Available for work · Bogotá (GMT-5) · Remote"}
-            </span>
-          </Rise>
-
-          <h1 className="text-[clamp(44px,7vw,108px)] font-semibold leading-[0.94] tracking-[-0.04em] max-w-[15ch]">
-            {isEs ? (
-              <>
-                <Reveal>Diseñando el sistema</Reveal>
-                <Reveal delay={0.07}>
-                  detrás de la <span className="voice-serif">interfaz.</span>
-                </Reveal>
-              </>
-            ) : (
-              <>
-                <Reveal>Designing the system</Reveal>
-                <Reveal delay={0.07}>
-                  behind the <span className="voice-serif">interface.</span>
-                </Reveal>
-              </>
-            )}
-          </h1>
-
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <Rise delay={0.15} className="lg:col-span-7">
-              <p className="text-lg md:text-xl leading-relaxed text-[var(--ink-2)] max-w-[54ch]">
-                {isEs ? (
-                  <>
-                    Soy <strong className="text-[var(--ink)] font-medium">Ivan Sierra</strong>,{" "}
-                    <strong className="text-[var(--ink)] font-medium">
-                      Diseñador UI/UX y de Experiencia Senior
-                    </strong>{" "}
-                    con <strong className="text-[var(--ink)] font-medium">+13 años</strong> creando
-                    interfaces intuitivas, sistemas de diseño escalables y arquitectura de
-                    información respaldada por investigación.
-                  </>
-                ) : (
-                  <>
-                    I’m <strong className="text-[var(--ink)] font-medium">Ivan Sierra</strong>, a
-                    Senior{" "}
-                    <strong className="text-[var(--ink)] font-medium">
-                      UI/UX &amp; Experience Designer
-                    </strong>{" "}
-                    with <strong className="text-[var(--ink)] font-medium">13+ years</strong>{" "}
-                    crafting intuitive interfaces, scalable design systems, and research-backed
-                    information architecture.
-                  </>
-                )}
-              </p>
-            </Rise>
-
-            <Rise delay={0.22} className="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3">
-              <a href="#work" className="bp-btn bp-btn--primary">
-                <span>{isEs ? "Proyectos seleccionados" : "Selected work"}</span>
-                <span className="bp-btn__icon">↓</span>
-              </a>
-              <Link href="/cv" className="bp-btn bp-btn--ghost">
-                <span>{isEs ? "Hoja de vida / CV" : "Resume / CV"}</span>
-                <span className="bp-btn__icon">→</span>
-              </Link>
-            </Rise>
-          </div>
-
-          <Rise
-            delay={0.28}
-            className="mt-14 pt-6 border-t border-[var(--line)] grid grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {metaStats.map((item) => (
-              <div key={item.k}>
-                <div className="font-mono text-[11px] text-[var(--ink-3)]">{item.k}</div>
-                <div className="text-sm font-medium mt-1">{item.v}</div>
-              </div>
-            ))}
-          </Rise>
-        </div>
-      </section>
+      {/* ——— HERO EXPLORATIONS (branch: explore/hero-home) ——— */}
+      <HeroExplorations />
 
       {/* ——— SELECTED WORK ——— */}
       <section
