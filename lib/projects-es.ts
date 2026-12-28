@@ -179,7 +179,7 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
     timeline: "4 Meses",
     tools: ["Investigación UX", "Card Sorting", "Tree Testing", "Pruebas de Usabilidad", "Figma · Web App"],
     headlineResult:
-      "89% de confianza de usuario (SUS) al convertir ingresos brutos e impuestos en un saldo realmente gastable",
+      "89% de confianza de usuario (SUS adaptado) al convertir ingresos brutos e impuestos en saldo gastable",
     problem:
       "La mayoría de los freelancers no saben cuánto del pago de un cliente es realmente suyo para gastar. Los impuestos y aportes obligatorios están dispersos en portales confusos pensados para contadores, no para trabajadores independientes.",
     context:
@@ -187,13 +187,11 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
     introImages: [
       {
         caption: "Resumen conceptual — Transformando ingresos brutos en un único saldo seguro para gastar",
-        placeholder: {
-          title: "EL PRODUCTO EN UNA ECUACIÓN",
-          spec: "Diagrama visual: Ingreso Bruto ($5.000.000) − PILA y Reserva Renta ($1.130.440) = Disponible Real ($3.869.560) · Recomendado 1672 × 560 (o 836 × 280)",
-        },
+        alt: "El producto en una ecuación: desglose visual interactivo",
       },
-      {},
-      {},
+      {
+        alt: "Pantallas móviles de Quadra: saldo disponible en Home, comparativa anual y desglose de deducciones",
+      },
     ],
     introVideos: [
       { caption: "01 · Onboarding e Intro de Marca" },
@@ -213,10 +211,7 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
         images: [
           {
             caption: "Síntesis de descubrimiento — Puntos de dolor clave antes de entrar a las personas completas",
-            placeholder: {
-              title: "3 HALLAZGOS CLAVE DE INVESTIGACIÓN",
-              spec: "3 tarjetas limpias uniendo citas reales de entrevistas con cifras de encuesta (ej. cálculo manual de impuestos, fricción con portales PILA, miedo a gastar de más) · 1672 × 720 (o 836 × 360)",
-            },
+            alt: "3 hallazgos clave de investigación en Quadra combinando estadísticas y citas reales",
           },
           { caption: "01a · Personas conductuales contrastando flujo variable freelance vs. ingresos fijos" },
           { caption: "01b · Clústeres de afinidad y journey de Valentina señalando picos de ansiedad en pagos y PILA" },
@@ -233,7 +228,6 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
           { caption: "02b · Heatmaps de primer clic en tree test (n=14) revelando fricción en reservas fiscales" },
           { caption: "02c · Sitemap v1 → v2: jerarquía aplanada de 4 tabs alineada a preguntas cotidianas" },
           { caption: "02d · Flujos principales para consultar saldo gastable real y pagar seguridad social" },
-          { caption: "02e · Lean UX Canvas consolidando hipótesis, riesgos y métricas de validación" },
         ],
       },
       {
@@ -243,8 +237,10 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
           "Para eliminar el cálculo mental, cada pantalla abre con una cifra: tu disponible real para gastar. Diseñé una web app móvil de alto contraste con vista previa en vivo de deducciones, explicaciones en lenguaje cotidiano dentro del flujo y modo oscuro opcional, dejando la jerga contable bajo demanda.",
         specNote: "WEB APP MÓVIL · LENGUAJE CLARO · MODO OSCURO",
         images: [
-          { caption: "03a · Tokens de color Quadra DS v2, tipografía tabular y verificación de contraste WCAG" },
-          { caption: "03b · Pantallas high-fidelity: Home disponible, calculadora de pagos en vivo y reserva fiscal" },
+          { caption: "03a · Identidad visual de Quadra, paleta semántica lima/oscura y tipografía tabular" },
+          { caption: "03b · Interfaz Home v1: saldo disponible real y barra de distribución en primer plano" },
+          { caption: "03c · Flujo de registro de pagos con cálculo de deducciones en tiempo real" },
+          { caption: "03d · Flujo de onboarding alineando expectativas fiscales y PILA desde el inicio" },
         ],
       },
       {
@@ -254,43 +250,36 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
           "Las pruebas remotas en Maze (n=13) mostraron 100% de éxito al registrar ingresos (6.7/7 de facilidad), pero 0% tomó la ruta esperada para pagar PILA y reportaron densidad en el Home. Esos hallazgos impulsaron la v2: elevar ‘Pagar PILA’ al hero, simplificar la jerarquía y aclarar los textos de reserva.",
         specNote: "PRUEBAS EN MAZE (n=13) · REDISEÑO v1 → v2",
         images: [
-          { caption: "04a · Desempeño en Maze (n=13): registro fluido de pagos (6.7/7) vs. menor facilidad en reserva fiscal (5.2/7)" },
-          { caption: "04b · Matriz de priorización de problemas y tabla de trazabilidad v1 → v2" },
           {
-            caption: "04c-alt · Resumen visual de los 3 cambios de mayor impacto validados en v2",
-            placeholder: {
-              title: "CALLOUTS ANOTADOS v1 → v2",
-              spec: "Comparativa lado a lado Home v1 vs. Home v2 con 3 pines numerados: ① Menor densidad en Home, ② CTA directo ‘Pagar PILA’ en hero, ③ Microcopy claro en reservas · 1672 × 1045",
-            },
+            caption: "04a · Resumen visual de las 3 mejoras de mayor impacto v1 → v2",
+            alt: "Comparativa anotada v1 vs v2 con 3 pines numerados",
           },
-          { caption: "04c · Comparativa antes y después en densidad de Home y confirmación de pago" },
-          { caption: "04d · Mejoras v2: visibilidad directa de PILA, mejor naming de reservas y educación inline" },
-          { caption: "04e · Resultados de satisfacción post-test y confianza adaptada SUS (89% positivo)" },
-          { caption: "04f · Síntesis cualitativa de respuestas abiertas validando claridad financiera" },
+          { caption: "04b · Desempeño de tareas en Maze (n=13) y confianza post-test (89% positivo)" },
+          { caption: "04c · Síntesis cualitativa de respuestas abiertas validando claridad financiera" },
         ],
       },
     ],
     decisions: [
       {
-        title: "Priorizar el dinero gastable sobre el saldo bruto",
-        rationale: "Ver el saldo total bancario engaña a los freelancers y los lleva a gastar dinero ya comprometido con impuestos.",
-        outcome: "El Home destaca el disponible real al frente, dejando el cálculo detallado tras un botón simple de ‘Ver desglose’.",
+        title: "Registro guiado manual vs. conexión bancaria (Open Banking)",
+        rationale: "En Colombia, vincular credenciales bancarias personales genera alta desconfianza y fricción regulatoria en el onboarding.",
+        outcome: "Se diseñó un registro manual en 2 toques con vista previa instantánea de deducciones, logrando 100% de éxito (6.7/7 de facilidad) sin abandono.",
       },
       {
-        title: "Explicar términos tributarios dentro del flujo",
-        rationale: "La jerga contable pesada genera ansiedad y provoca abandono de formularios a mitad del proceso.",
-        outcome: "Se añadieron explicaciones cortas y cotidianas justo donde aparecen las deducciones sin sacar al usuario de la tarea.",
+        title: "PILA dentro de Ingresos vs. módulo tributario separado",
+        rationale: "El Card Sorting (n=10) y Tree Testing (n=14) mostraron que los freelancers agrupan la seguridad social con sus pagos, no en menús aislados.",
+        outcome: "Se integró el estado de PILA y el CTA directo ‘Pagar PILA’ en el hero del Home y en el desglose de Ingresos.",
       },
       {
-        title: "Simplificar la v2 según fricciones reales",
-        rationale: "Las pruebas mostraron un Home recargado y menor visibilidad para la reserva de renta (5.2/7).",
-        outcome: "Se alivianó el Home, se subió el acceso a PILA y se renombró la reserva fiscal con barras claras de progreso.",
+        title: "Un único saldo gastable vs. tabla contable completa",
+        rationale: "Mostrar bases IBC y topes UVT de entrada abrumaba a perfiles no contables y ocultaba cuánto dinero era realmente seguro gastar.",
+        outcome: "Cada pantalla prioriza el disponible neto y deja las fórmulas tributarias bajo demanda (‘Ver desglose’).",
       },
     ],
     metrics: [
-      { value: "89%", label: "Se sintió confiado usando la app (nota 5/5, n=13)", spec: "USABILIDAD SUS" },
+      { value: "89%", label: "Se sintió confiado usando la app (nota 5/5, n=13)", spec: "SUS ADAPTADO · CONFIANZA" },
       { value: "6.7/7", label: "Facilidad para registrar ingresos (6.6/7 en PILA)", spec: "FACILIDAD DE TAREA" },
-      { value: "v1→v2", label: "Rediseñado directamente desde hallazgos de pruebas", spec: "ITERACIÓN" },
+      { value: "100%", label: "Tasa de éxito registrando ingresos (n=13)", spec: "ÉXITO EN MAZE" },
     ],
   },
 

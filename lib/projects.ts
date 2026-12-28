@@ -494,27 +494,17 @@ export const projects: Project[] = [
     },
     introImages: [
       {
-        src: "placeholder://quadra-equation",
+        src: "component://quadra-equation",
         width: 1672,
         height: 560,
-        alt: "Placeholder — The Product in One Equation visual breakdown",
+        alt: "The Product in One Equation interactive visual breakdown",
         caption: "Conceptual overview — Turning gross client payments into one safe-to-spend balance",
-        placeholder: {
-          title: "THE PRODUCT IN ONE EQUATION",
-          spec: "Visual diagram: Gross Income ($5.000.000) − PILA & Tax Reserve ($1.130.440) = Real Spendable ($3.869.560) · Recommended 1672 × 560 (or 836 × 280)",
-        },
       },
       {
         src: "/images/work/quadra-fintech-research/intro-01.png",
         width: 1672,
         height: 1164,
         alt: "Quadra mobile app screens — Home balance, annual income comparison, and deduction breakdown",
-      },
-      {
-        src: "/images/work/quadra-fintech-research/intro-02.png",
-        width: 1672,
-        height: 1244,
-        alt: "Quadra Mis Ingresos screen showing net spendable balance and income distribution bar",
       },
     ],
     introBento: "quadra-components",
@@ -559,15 +549,11 @@ export const projects: Project[] = [
         specNote: "6 INTERVIEWS · 15 SURVEY RESPONSES",
         images: [
           {
-            src: "placeholder://quadra-insights",
+            src: "component://quadra-insights",
             width: 1672,
             height: 720,
-            alt: "Placeholder — 3 Key Research Insights summary cards",
+            alt: "Quadra 3 Key Research Insights pairing survey stats with freelancer quotes",
             caption: "Discovery synthesis — Core behavioral pain points before diving into full personas",
-            placeholder: {
-              title: "3 KEY RESEARCH INSIGHTS",
-              spec: "3 clean insight cards pairing real user quotes with survey stats (e.g., manual tax estimation, PILA portal friction, fear of overspending) · Recommended 1672 × 720 (or 836 × 360)",
-            },
           },
           {
             src: "/images/work/quadra-fintech-research/step-01a.png",
@@ -621,13 +607,6 @@ export const projects: Project[] = [
             alt: "Core interaction flows for understanding disposable income and paying contributions",
             caption: "02d · Primary task flows for checking real disposable balance and paying social security",
           },
-          {
-            src: "/images/work/quadra-fintech-research/step-02e.png",
-            width: 1672,
-            height: 1045,
-            alt: "Lean UX Canvas consolidating hypotheses, assumptions, and validation metrics",
-            caption: "02e · Lean UX Canvas consolidating core hypotheses, risks, and validation metrics",
-          },
         ],
       },
       {
@@ -639,18 +618,32 @@ export const projects: Project[] = [
         specNote: "MOBILE WEB APP · PLAIN LANGUAGE · DARK MODE",
         images: [
           {
-            src: "/images/work/quadra-fintech-research/step-03a.png",
+            src: "/images/work/quadra-fintech-research/step-04d.png",
             width: 1672,
             height: 1045,
-            alt: "Color tokens, typography scale, and WCAG accessibility contrast verification",
-            caption: "03a · Quadra DS v2 color tokens, tabular typography scale, and WCAG contrast checks",
+            alt: "Quadra Design System v1 color palette, brand marks, and typography tokens",
+            caption: "03a · Quadra visual identity, semantic lime/dark palette, and tabular typography",
           },
           {
-            src: "/images/work/quadra-fintech-research/step-03b.png",
+            src: "/images/work/quadra-fintech-research/step-04a.png",
             width: 1672,
             height: 1045,
-            alt: "High-fidelity app screens — Home balance, payment registration, deduction breakdown, and tax reserve",
-            caption: "03b · High-fidelity mobile screens: disposable Home, live payout calculator, and tax reserve",
+            alt: "High-fidelity Quadra Home v1 screens showing spendable balance and obligation cards",
+            caption: "03b · Home v1 interface: leading with net spendable balance and distribution bar",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-04b.png",
+            width: 1672,
+            height: 1045,
+            alt: "Payment registration flow with real-time tax and social security deduction preview",
+            caption: "03c · Payment logging flow with real-time deduction calculation",
+          },
+          {
+            src: "/images/work/quadra-fintech-research/step-04c.png",
+            width: 1672,
+            height: 1045,
+            alt: "Quadra onboarding screens introducing freelance tax & PILA clarity",
+            caption: "03d · Onboarding flow setting clear expectations before the first payout",
           },
         ],
       },
@@ -663,57 +656,25 @@ export const projects: Project[] = [
         specNote: "MAZE TESTING (n=13) · v1 → v2 REDESIGN",
         images: [
           {
-            src: "/images/work/quadra-fintech-research/step-04a.png",
+            src: "component://quadra-v2-callouts",
             width: 1672,
             height: 1045,
-            alt: "Maze usability task completion and perceived ease comparison (n=13)",
-            caption: "04a · Maze task performance (n=13): effortless payout logging (6.7/7) vs. lower tax-reserve ease (5.2/7)",
-          },
-          {
-            src: "/images/work/quadra-fintech-research/step-04b.png",
-            width: 1672,
-            height: 1045,
-            alt: "Problem prioritization matrix and v1 to v2 traceability table",
-            caption: "04b · Issue prioritization matrix & v1 → v2 traceability connecting test friction to fixes",
-          },
-          {
-            src: "placeholder://quadra-v1-v2-callouts",
-            width: 1672,
-            height: 1045,
-            alt: "Placeholder — Annotated v1 vs v2 UI comparison with numbered callouts",
-            caption: "04c-alt · Visual summary of the 3 highest-impact changes validated in v2",
-            placeholder: {
-              title: "ANNOTATED v1 → v2 CALLOUTS",
-              spec: "Side-by-side Home v1 vs. Home v2 mockups with 3 numbered pins: ① Reduced Home density, ② Direct 'Pagar PILA' hero CTA, ③ Clearer inline reserve copy · 1672 × 1045",
-            },
-          },
-          {
-            src: "/images/work/quadra-fintech-research/step-04c.png",
-            width: 1672,
-            height: 1045,
-            alt: "Before and after v1 to v2 redesign of the Home screen and payment flow",
-            caption: "04c · Before & after screens across Home density and payment confirmation",
-          },
-          {
-            src: "/images/work/quadra-fintech-research/step-04d.png",
-            width: 1672,
-            height: 1045,
-            alt: "v2 improvements for social security visibility, tax reserve clarity, and inline education",
-            caption: "04d · v2 refinements: direct PILA visibility, clearer reserve naming, and inline microcopy",
+            alt: "Annotated v1 vs v2 UI comparison with numbered callouts",
+            caption: "04a · Visual summary of the 3 highest-impact v1 → v2 improvements",
           },
           {
             src: "/images/work/quadra-fintech-research/post-01.png",
             width: 1672,
             height: 1045,
             alt: "Task performance summary and SUS-adapted satisfaction results showing 89% user confidence",
-            caption: "04e · Post-test satisfaction & SUS-adapted confidence results (89% positive score)",
+            caption: "04b · Maze task performance (n=13) & post-test confidence results (89% positive)",
           },
           {
             src: "/images/work/quadra-fintech-research/post-02.png",
             width: 1672,
             height: 1045,
             alt: "Qualitative user feedback synthesis from open-ended Maze usability responses",
-            caption: "04f · Qualitative Maze feedback synthesis validating plain-language financial clarity",
+            caption: "04c · Qualitative Maze feedback synthesis validating plain-language financial clarity",
           },
         ],
       },
@@ -721,33 +682,33 @@ export const projects: Project[] = [
     decisions: [
       {
         id: "DEC-01",
-        title: "Lead with spendable money, not gross balance",
+        title: "Guided manual entry vs. Open Banking sync",
         rationale:
-          "Seeing a full bank balance tricks freelancers into spending money already owed to taxes.",
+          "In Colombia, linking personal bank credentials creates high distrust and regulatory friction during onboarding.",
         outcome:
-          "The Home screen puts available balance front and center, with the math tucked behind a simple “See breakdown” button.",
+          "Designed a 2-tap manual payout logger with instant deduction preview—achieving 100% completion (6.7/7 ease) with zero account-linking drop-off.",
       },
       {
         id: "DEC-02",
-        title: "Explain tax terms inside the flow",
+        title: "PILA inside Income vs. standalone Tax module",
         rationale:
-          "Heavy tax jargon makes people anxious and pushes them to abandon forms halfway through.",
+          "Card sorting (n=10) and Tree Testing (n=14) revealed freelancers mentally group social security with incoming payouts, not isolated tax menus.",
         outcome:
-          "Added short, everyday explanations right where deductions appear so users understand without leaving the task.",
+          "Placed PILA status and a direct ‘Pagar PILA’ CTA inside the Home hero and Income breakdown, eliminating detour navigation.",
       },
       {
         id: "DEC-03",
-        title: "Simplify v2 based on real user friction",
+        title: "Single spendable number vs. full accounting table",
         rationale:
-          "Testing showed the Home felt crowded and the tax reserve was harder to spot (5.2/7).",
+          "Exposing IBC bases and UVT brackets upfront overwhelmed non-accountants and hid whether money was safe to spend.",
         outcome:
-          "Streamlined the Home, moved social security payments up, and renamed the tax reserve with clear progress bars.",
+          "Led every screen with net spendable balance, tucking tax formulas behind progressive disclosure (‘Ver desglose’).",
       },
     ],
     metrics: [
-      { value: "89%", label: "Felt confident using the app (rated 5/5, n=13)", spec: "USABILITY SUS" },
+      { value: "89%", label: "Felt confident using the app (rated 5/5, n=13)", spec: "SUS-ADAPTED · CONFIDENCE" },
       { value: "6.7/7", label: "Ease of adding income (6.6/7 for social security)", spec: "TASK EASE" },
-      { value: "v1→v2", label: "Redesigned directly from real usability findings", spec: "ITERATION" },
+      { value: "100%", label: "Task completion logging income (n=13)", spec: "MAZE COMPLETION" },
     ],
     diagramType: "fintech-flow",
   },

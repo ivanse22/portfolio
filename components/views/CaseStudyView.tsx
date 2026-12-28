@@ -6,6 +6,9 @@ import { Page } from "@/components/layout/Page";
 import { BlueprintDiagram } from "@/components/blocks/BlueprintDiagram";
 import { PhoneVideoGrid } from "@/components/blocks/PhoneVideoGrid";
 import { QuadraComponentBento } from "@/components/blocks/QuadraComponentBento";
+import { QuadraEquationBanner } from "@/components/blocks/QuadraEquationBanner";
+import { QuadraResearchInsights } from "@/components/blocks/QuadraResearchInsights";
+import { QuadraV2Callouts } from "@/components/blocks/QuadraV2Callouts";
 import { Rise } from "@/components/motion/Reveal";
 import { projects, type CaseImage, type Project } from "@/lib/projects";
 import { getLocalizedProject } from "@/lib/projects-es";
@@ -14,7 +17,13 @@ import { useLocale } from "@/lib/i18n";
 function CaseVisual({ img }: { img: CaseImage }) {
   return (
     <figure className="space-y-2">
-      {img.placeholder ? (
+      {img.src === "component://quadra-equation" ? (
+        <QuadraEquationBanner />
+      ) : img.src === "component://quadra-insights" ? (
+        <QuadraResearchInsights />
+      ) : img.src === "component://quadra-v2-callouts" ? (
+        <QuadraV2Callouts />
+      ) : img.placeholder ? (
         <div
           style={{ aspectRatio: `${img.width} / ${img.height}` }}
           className="w-full rounded-[4px] border border-dashed border-[var(--line)] bg-[var(--bg-2)] flex flex-col items-center justify-center text-center px-6 py-8 gap-2"
@@ -159,6 +168,15 @@ export function CaseStudyView({
                 <dd className="font-medium mt-1">{project.year}</dd>
               </div>
             </dl>
+
+            <div className="pt-5 border-t border-[var(--line)] space-y-1.5">
+              <div className="font-mono text-[11px] text-[var(--ink-3)]">
+                {isEs ? "Resultado Clave" : "Key Outcome"}
+              </div>
+              <p className="text-sm font-medium text-[var(--ink)] leading-snug">
+                {project.headlineResult}
+              </p>
+            </div>
 
             <div className="pt-5 border-t border-[var(--line)] space-y-2.5">
               <div className="font-mono text-[11px] text-[var(--ink-3)]">
