@@ -290,6 +290,16 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
     timeline: "3 Meses",
     tools: ["Arquitectura de Información", "Figma", "Prototipado Interactivo", "Design System"],
     headlineResult: "Mega-menú categórico y drawer móvil escalando en 3 nuevas verticales estratégicas",
+    introImages: [
+      {
+        alt: "Especificación de estados hover del mega-menú y módulo de grilla 2x2",
+        caption: "Spec de componentes — Estados default vs. hover y anatomía del Grid Module 2×2",
+      },
+      {
+        alt: "Equipo de CJ colaborando alrededor de un portátil",
+        caption: "Alineación transversal entre producto, marca e ingeniería",
+      },
+    ],
     problem:
       "Con la expansión de CJ hacia 3 nuevos pilares de servicio, la navegación lineal anterior quedó saturada y obsoleta, obligando a los usuarios a adivinar entre enlaces corporativos y flujos de producto.",
     context:
@@ -300,24 +310,64 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
         title: "Separar lo Corporativo de la Intención de Uso",
         summary: "Auditamos todo el sitemap y reemplazamos la lista plana por una jerarquía categórica que separa tareas primarias de nodos corporativos.",
         specNote: "REESTRUCTURA DE SITEMAP",
+        images: [
+          {
+            alt: "Diagrama de sitemap categórico en 7 columnas",
+            caption: "01 — Auditoría completa del sitemap reorganizada en 7 columnas categóricas",
+          },
+        ],
       },
       {
         phase: "Sistema Mega-Menú",
         title: "Exploración Visual Guiada",
         summary: "Diseñamos un mega-menú modular en grilla que permite escanear servicios, ecosistemas de aliados y herramientas de un vistazo.",
         specNote: "MEGA-MENÚ MODULAR 12 COLS",
+        images: [
+          {
+            alt: "Especificaciones de medidas y espaciados del mega-menú de dos columnas",
+            caption: "02a — Redlines de la tarjeta del mega-menú de 2 columnas (486px, espaciados 31px / 16px)",
+          },
+          {
+            alt: "Estado hover del menú desplegable en desktop sobre el hero",
+            caption: "02b — Menú desplegable abierto sobre el hero con jerarquía visual clara",
+          },
+        ],
       },
       {
         phase: "Lógica de Interacción",
         title: "Comportamiento Sticky Adaptativo",
         summary: "Especificamos un header sticky que adapta su peso visual y contraste al hacer scroll sin obstruir el contenido.",
         specNote: "ESTADOS REACTIVOS AL SCROLL",
+        images: [
+          {
+            alt: "Comportamiento animado de la navegación sticky al hacer scroll en desktop",
+            caption: "03a — Navegación sticky adaptativa manteniendo contraste sobre el contenido",
+          },
+          {
+            alt: "Vista animada de las submarcas y pilares de CJ",
+            caption: "03b — Exploración guiada de submarcas y pilares dentro de la navegación",
+          },
+        ],
       },
       {
         phase: "Paridad Móvil",
         title: "Arquitectura de Drawer Jerárquico",
         summary: "Tradujimos el mega-menú desktop a un drawer móvil progresivo manteniendo idéntica jerarquía y escaneabilidad.",
         specNote: "PARIDAD DESKTOP ↔ MÓVIL",
+        images: [
+          {
+            alt: "Acordeón del drawer móvil y redlines de padding en Figma",
+            caption: "04a — Estructura en acordeón del drawer móvil y specs de padding (16 / 30 / 30)",
+          },
+          {
+            alt: "iPhone mostrando el drawer móvil de navegación en verde oscuro",
+            caption: "04b — Drawer móvil en contexto con el pilar Platform desplegado",
+          },
+          {
+            alt: "Interacción animada del drawer móvil de navegación",
+            caption: "04c — Interacción progresiva del drawer móvil entre Partnership y Resources",
+          },
+        ],
       },
     ],
     decisions: [
@@ -325,6 +375,16 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
         title: "Barra en dos niveles: utilidades + descubrimiento",
         rationale: "Mezclar enlaces de login/soporte con descubrimiento de servicios generaba ruido visual.",
         outcome: "La separación limpia redujo la carga cognitiva inicial al aterrizar.",
+      },
+      {
+        title: "Mega-menú modular limitado a 2 columnas máximo",
+        rationale: "Los desplegables con demasiadas columnas saturaban al usuario al comparar los nuevos pilares.",
+        outcome: "Limitar la grilla flexible a 2 columnas mantuvo el escaneo rápido e intencional.",
+      },
+      {
+        title: "Paridad 1:1 entre Mega-Menú desktop y Drawer móvil",
+        rationale: "En móvil los usuarios necesitaban el mismo acceso a las 3 verticales sin callejones sin salida.",
+        outcome: "El drawer progresivo en acordeón preservó la jerarquía completa en pantallas pequeñas.",
       },
     ],
     metrics: [

@@ -58,6 +58,7 @@ function CaseVisual({ img }: { img: CaseImage }) {
               width={img.width}
               height={img.height}
               alt={img.alt}
+              unoptimized={img.src.endsWith(".gif")}
               className="w-full h-auto block"
               sizes="(max-width: 1024px) 100vw, 836px"
             />

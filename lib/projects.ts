@@ -713,9 +713,10 @@ export const projects: Project[] = [
     diagramType: "fintech-flow",
   },
   {
+    // TODO (v2): Iterate visual showcase into interactive React components (e.g., live Mega Menu & Sticky Nav simulator)
     slug: "cj-navigation-redesign",
     index: "04",
-    featured: false,
+    featured: true,
     status: "shipped",
     pillar: "Clarity",
     title: "CJ Global Navigation Redesign",
@@ -728,10 +729,40 @@ export const projects: Project[] = [
     headlineResult: "Categorical mega-menu & mobile drawer scaling across 3 new strategic service pillars",
     specCode: "IA-CJ-04 // MEGAMENU",
     tint: "#E4E9F5",
+    heroImage: {
+      src: "/images/work/cj-navigation-redesign/00-hero.png",
+      width: 1860,
+      height: 750,
+      alt: "Redesigned CJ.com desktop header and two-column mega menu",
+    },
+    introImages: [
+      {
+        src: "/images/work/cj-navigation-redesign/01-hover-grid-module.png",
+        width: 405,
+        height: 711,
+        alt: "Mega menu hover states and 2x2 grid module specification",
+        caption: "Component spec — Default vs. hover states and 2×2 Grid Module anatomy",
+      },
+      {
+        src: "/images/work/cj-navigation-redesign/02-team-collab.jpg",
+        width: 2400,
+        height: 1600,
+        alt: "CJ team members collaborating around a laptop",
+        caption: "Cross-functional alignment across product, brand, and engineering teams",
+      },
+    ],
     problem:
       "As CJ expanded with 3 new strategic service pillars, the legacy linear navigation became cluttered and obsolete—forcing users to guess between corporate links and product workflows.",
     context:
       "We needed a navigation architecture that offered deep discoverability while preserving visual clarity across desktop and mobile viewports.",
+    problemImages: [
+      {
+        src: "/images/work/cj-navigation-redesign/06-team-circles.png",
+        width: 416,
+        height: 300,
+        alt: "CJ brand expansion across new strategic pillars",
+      },
+    ],
     steps: [
       {
         index: "01",
@@ -740,6 +771,15 @@ export const projects: Project[] = [
         summary:
           "Audited the full sitemap and replaced the flat link list with a categorical hierarchy that separates primary user tasks from secondary corporate nodes.",
         specNote: "SITEMAP RESTRUCTURE",
+        images: [
+          {
+            src: "/images/work/cj-navigation-redesign/07-sitemap-ia.png",
+            width: 2746,
+            height: 1460,
+            alt: "7-column categorical sitemap and information architecture diagram",
+            caption: "01 — Full sitemap audit reorganizing links into 7 categorical columns",
+          },
+        ],
       },
       {
         index: "02",
@@ -748,6 +788,22 @@ export const projects: Project[] = [
         summary:
           "Engineered a modular grid mega-menu allowing users to scan services, partner ecosystems, and tools at a glance.",
         specNote: "12-COL MODULAR MEGA-MENU",
+        images: [
+          {
+            src: "/images/work/cj-navigation-redesign/08-megamenu-redlines.png",
+            width: 580,
+            height: 580,
+            alt: "Two-column mega menu spacing and redline specifications",
+            caption: "02a — Redline specs for the 2-column mega-menu card (486px, 31px / 16px spacing)",
+          },
+          {
+            src: "/images/work/cj-navigation-redesign/09-dropdown-hover.png",
+            width: 2784,
+            height: 1202,
+            alt: "Desktop dropdown menu hover state and content layout",
+            caption: "02b — Open dropdown menu layered over the hero with clear visual hierarchy",
+          },
+        ],
       },
       {
         index: "03",
@@ -756,6 +812,22 @@ export const projects: Project[] = [
         summary:
           "Specified a sticky header that adapts its visual weight and contrast dynamically on scroll without obstructing content.",
         specNote: "SCROLL-AWARE STATES",
+        images: [
+          {
+            src: "/images/work/cj-navigation-redesign/05-sticky-nav.gif",
+            width: 1280,
+            height: 704,
+            alt: "Animated desktop sticky navigation behavior on scroll",
+            caption: "03a — Scroll-aware sticky navigation maintaining contrast over page content",
+          },
+          {
+            src: "/images/work/cj-navigation-redesign/10-subbrands-scroll.gif",
+            width: 400,
+            height: 362,
+            alt: "Animated preview of CJ sub-brands and pillar transitions",
+            caption: "03b — Guided sub-brand and pillar exploration inside the navigation",
+          },
+        ],
       },
       {
         index: "04",
@@ -764,6 +836,29 @@ export const projects: Project[] = [
         summary:
           "Translated the desktop mega-menu into a progressive mobile drawer that preserves identical hierarchy and scannability on small screens.",
         specNote: "DESKTOP ↔ MOBILE PARITY",
+        images: [
+          {
+            src: "/images/work/cj-navigation-redesign/03-mobile-drawer-redlines.png",
+            width: 841,
+            height: 300,
+            alt: "Mobile drawer accordion and Figma padding redlines",
+            caption: "04a — Mobile drawer accordion structure and 16 / 30 / 30 spacing specs",
+          },
+          {
+            src: "/images/work/cj-navigation-redesign/04-iphone-drawer-hand.png",
+            width: 620,
+            height: 756,
+            alt: "iPhone displaying the dark-green CJ mobile navigation drawer",
+            caption: "04b — Mobile drawer in context with expanded Platform pillar",
+          },
+          {
+            src: "/images/work/cj-navigation-redesign/13-mobile-drawer.gif",
+            width: 416,
+            height: 880,
+            alt: "Animated mobile drawer navigation interaction",
+            caption: "04c — Progressive mobile drawer interaction across Partnership and Resources",
+          },
+        ],
       },
     ],
     decisions: [
@@ -772,6 +867,32 @@ export const projects: Project[] = [
         title: "Two-tier utility + discovery bar",
         rationale: "Mixing login/support links with service discovery created visual noise.",
         outcome: "Clean separation reduced initial cognitive load on landing.",
+      },
+      {
+        id: "DEC-02",
+        title: "2-column max modular mega-menu",
+        rationale: "Unconstrained multi-column dropdowns overwhelmed visitors comparing new pillars.",
+        outcome: "Capping the flexible grid at 2 columns kept scanning fast and intentional.",
+      },
+      {
+        id: "DEC-03",
+        title: "1:1 Desktop ↔ Mobile drawer hierarchy",
+        rationale: "Mobile users needed identical access to all 3 new business verticals without dead ends.",
+        outcome: "Progressive accordion drawer preserved full parity across viewports.",
+      },
+    ],
+    decisionImages: [
+      {
+        src: "/images/work/cj-navigation-redesign/11-result-2col-slide.png",
+        width: 762,
+        height: 450,
+        alt: "2-column max modular mega menu final presentation slide",
+      },
+      {
+        src: "/images/work/cj-navigation-redesign/12-result-iphone-studio.png",
+        width: 2222,
+        height: 1666,
+        alt: "Production mobile navigation showcase on iPhone",
       },
     ],
     metrics: [

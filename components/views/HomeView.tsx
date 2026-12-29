@@ -83,8 +83,8 @@ export function HomeView() {
             <Rise className="lg:col-span-4 space-y-4">
               <p className="text-base text-[var(--ink-2)] leading-relaxed">
                 {isEs
-                  ? "Tres proyectos en sistemas de diseño, arquitectura de información e investigación de producto — documentados del problema al resultado."
-                  : "Three projects across design systems, information architecture and product research — each documented from problem to outcome."}
+                  ? "Cuatro proyectos en sistemas de diseño, arquitectura de información e investigación de producto — documentados del problema al resultado."
+                  : "Four projects across design systems, information architecture and product research — each documented from problem to outcome."}
               </p>
               <Link href="/work" className="inline-flex items-center gap-2 text-sm font-medium">
                 <span className="link-underline">
