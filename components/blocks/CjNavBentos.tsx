@@ -51,15 +51,20 @@ export function CjNavBeforeAfter() {
         </div>
 
         {/* Mobile Before */}
-        <div className="sm:hidden rounded-[4px] border border-dashed border-[var(--line)] bg-[var(--surface)] p-3 space-y-2 opacity-85">
-          <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+        <div className="sm:hidden rounded-[4px] border border-dashed border-[var(--line)] bg-[var(--surface)] overflow-hidden opacity-85">
+          <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-[var(--line)]">
             <span className="font-semibold text-xs text-[var(--ink-2)]">CJ</span>
             <span className="font-mono text-[10px] text-[var(--signal)]">
-              {isEs ? "Lista plana sin jerarquía" : "Flat list · No hierarchy"}
+              {isEs ? "Sin jerarquía · Saturado" : "Flat list · No hierarchy"}
             </span>
           </div>
-          <div className="font-mono text-[10px] text-[var(--ink-3)] line-through leading-relaxed">
-            Products / Solutions / Partners / About / Careers / Support / Login
+          <div className="px-3.5 py-2.5 grid grid-cols-2 gap-1.5 font-mono text-[10px] text-[var(--ink-3)] line-through">
+            <span>Products</span>
+            <span>Solutions</span>
+            <span>Partners</span>
+            <span>About</span>
+            <span>Careers</span>
+            <span>Login / Support</span>
           </div>
         </div>
       </div>
@@ -107,8 +112,8 @@ export function CjNavBeforeAfter() {
         </div>
 
         {/* Mobile After */}
-        <div className="sm:hidden rounded-[8px] border border-[#3F7C78] bg-[#025450] text-[#FFFFFF] overflow-hidden shadow-xs">
-          <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-[#3F7C78]">
+        <div className="sm:hidden rounded-[8px] border border-[#3F7C78] bg-[#025450] text-[#FFFFFF] overflow-hidden shadow-xs divide-y divide-[#3F7C78]">
+          <div className="px-3.5 py-2.5 flex items-center justify-between">
             <img
               src="/images/work/cj-navigation-redesign/cj-logo-mobile.svg"
               width={26}
@@ -117,16 +122,18 @@ export function CjNavBeforeAfter() {
             />
             <span className="text-xs opacity-85">×</span>
           </div>
-          <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-[#3F7C78]">
+          <div className="px-3.5 py-2.5 flex items-center justify-between">
             <span className="text-xs underline">Login</span>
             <span className="px-3 py-1 rounded-pill bg-[#FFFFFF] text-[#025450] text-[9px] font-bold">
               SIGN UP
             </span>
           </div>
-          <div className="px-3.5 py-2 flex items-center justify-between text-[11px] font-medium">
-            <span>Platform · Solutions · Partnership · Resources</span>
-            <span className="font-mono text-[10px] opacity-75">⌄</span>
-          </div>
+          {["Platform", "Solutions", "Partnership"].map((label) => (
+            <div key={label} className="px-3.5 py-2.5 flex items-center justify-between text-xs font-medium">
+              <span>{label}</span>
+              <span className="font-mono text-[10px] opacity-75">⌄</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
