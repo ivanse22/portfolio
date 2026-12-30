@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLocale } from "@/lib/i18n";
 
-type ViewportMode = "desktop" | "mobile";
 type ScrollState = "top" | "scrolled";
 type MegaMenuKey = "platform" | "solutions" | "partnership" | "resources";
 
@@ -116,16 +115,11 @@ export function CjNavPrototype() {
   const isEs = locale === "es";
   const shouldReduceMotion = useReducedMotion();
 
-  const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [scrollState, setScrollState] = useState<ScrollState>("top");
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>("platform");
-  const [mobileOpen, setMobileOpen] = useState<boolean>(true);
   const [selectedRoute, setSelectedRoute] = useState<string>("Platform → Our Approach and Tech Innovations");
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setViewport("mobile");
-    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveMenu(null);
@@ -151,84 +145,48 @@ export function CjNavPrototype() {
           />
           <span>
             {isEs
-              ? "CJ.COM · PROTOTIPO INTERACTIVO"
-              : "CJ.COM · INTERACTIVE PROTOTYPE"}
+              ? "CJ.COM · PROTOTIPO DESKTOP INTERACTIVO"
+              : "CJ.COM · DESKTOP INTERACTIVE PROTOTYPE"}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div
-            role="group"
-            aria-label={isEs ? "Selector de dispositivo" : "Viewport switcher"}
-            className="inline-flex rounded-pill border border-[var(--line)] bg-[var(--surface)] p-0.5 font-mono text-[11px]"
+        <div
+          role="group"
+          aria-label={isEs ? "Estado de scroll" : "Scroll state"}
+          className="inline-flex rounded-pill border border-[var(--line)] bg-[var(--surface)] p-0.5 font-mono text-[11px]"
+        >
+          <button
+            type="button"
+            aria-pressed={scrollState === "top"}
+            onClick={() => setScrollState("top")}
+            className={`px-3 py-1 rounded-pill transition-colors cursor-pointer ${
+              scrollState === "top"
+                ? "bg-[var(--ink)] text-[var(--bg)]"
+                : "text-[var(--ink-2)] hover:text-[var(--ink)]"
+            }`}
           >
-            <button
-              type="button"
-              aria-pressed={viewport === "desktop"}
-              onClick={() => setViewport("desktop")}
-              className={`px-3 py-1 rounded-pill transition-colors cursor-pointer ${
-                viewport === "desktop"
-                  ? "bg-[var(--ink)] text-[var(--bg)]"
-                  : "text-[var(--ink-2)] hover:text-[var(--ink)]"
-              }`}
-            >
-              Desktop
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewport === "mobile"}
-              onClick={() => setViewport("mobile")}
-              className={`px-3 py-1 rounded-pill transition-colors cursor-pointer ${
-                viewport === "mobile"
-                  ? "bg-[var(--ink)] text-[var(--bg)]"
-                  : "text-[var(--ink-2)] hover:text-[var(--ink)]"
-              }`}
-            >
-              Mobile 375px
-            </button>
-          </div>
-
-          {viewport === "desktop" && (
-            <div
-              role="group"
-              aria-label={isEs ? "Estado de scroll" : "Scroll state"}
-              className="inline-flex rounded-pill border border-[var(--line)] bg-[var(--surface)] p-0.5 font-mono text-[11px]"
-            >
-              <button
-                type="button"
-                aria-pressed={scrollState === "top"}
-                onClick={() => setScrollState("top")}
-                className={`px-3 py-1 rounded-pill transition-colors cursor-pointer ${
-                  scrollState === "top"
-                    ? "bg-[var(--ink)] text-[var(--bg)]"
-                    : "text-[var(--ink-2)] hover:text-[var(--ink)]"
-                }`}
-              >
-                Top (#DBF1FA)
-              </button>
-              <button
-                type="button"
-                aria-pressed={scrollState === "scrolled"}
-                onClick={() => setScrollState("scrolled")}
-                className={`px-3 py-1 rounded-pill transition-colors cursor-pointer ${
-                  scrollState === "scrolled"
-                    ? "bg-[var(--ink)] text-[var(--bg)]"
-                    : "text-[var(--ink-2)] hover:text-[var(--ink)]"
-                }`}
-              >
-                Sticky (#F4F2EF)
-              </button>
-            </div>
-          )}
+            Top (#DBF1FA)
+          </button>
+          <button
+            type="button"
+            aria-pressed={scrollState === "scrolled"}
+            onClick={() => setScrollState("scrolled")}
+            className={`px-3 py-1 rounded-pill transition-colors cursor-pointer ${
+              scrollState === "scrolled"
+                ? "bg-[var(--ink)] text-[var(--bg)]"
+                : "text-[var(--ink-2)] hover:text-[var(--ink)]"
+            }`}
+          >
+            Sticky (#F4F2EF)
+          </button>
         </div>
       </div>
 
-      {/* Stage (using real Aeonik typography) */}
-      {viewport === "desktop" ? (
-        <div
-          style={{ fontFamily: "'Aeonik', sans-serif" }}
-          className="rounded-[4px] border border-[#E2E0DE] bg-[#FFFFFF] overflow-x-auto shadow-sm"
-        >
+      {/* Desktop Stage (using real Aeonik typography) */}
+      <div
+        style={{ fontFamily: "'Aeonik', sans-serif" }}
+        className="rounded-[4px] border border-[#E2E0DE] bg-[#FFFFFF] overflow-x-auto shadow-sm"
+      >
           <div className="min-w-[720px] min-h-[380px] flex flex-col justify-between relative">
             {/* Single hover wrapper covering header + dropdown with zero hover-gap */}
             <div onMouseLeave={() => setActiveMenu(null)}>
@@ -389,186 +347,6 @@ export function CjNavPrototype() {
             </div>
           </div>
         </div>
-      ) : (
-        /* Mobile 375px Stage matching cj.com 3-bar hamburger -> X + 350ms drawer + 150ms accordion + 100ms chevron */
-        <div
-          style={{ fontFamily: "'Aeonik', sans-serif" }}
-          className="rounded-[4px] border border-[#E2E0DE] bg-[#FFFFFF] py-6 px-4 flex flex-col items-center gap-4"
-        >
-          <div className="max-w-[375px] w-full rounded-[12px] overflow-hidden border border-[#3F7C78] bg-[#025450] text-[#FFFFFF] shadow-xl">
-            {/* Top Bar with animated 3-bar Hamburger -> X (.cmn-toggle-switch__htx) */}
-            <div className="px-4 py-3.5 flex items-center justify-between border-b border-[#3F7C78]">
-              <img
-                src="/images/work/cj-navigation-redesign/cj-logo-mobile.svg"
-                width={38}
-                height={38}
-                alt="CJ Logo"
-                className="shrink-0"
-              />
-              <button
-                type="button"
-                aria-expanded={mobileOpen}
-                aria-label={mobileOpen ? "Close navigation drawer" : "Open navigation drawer"}
-                onClick={() => setMobileOpen((o) => !o)}
-                className="relative w-10 h-10 flex items-center justify-center rounded-[4px] hover:bg-[#FFFFFF]/10 transition-colors cursor-pointer"
-              >
-                <span className="relative block w-6 h-5">
-                  <motion.span
-                    animate={
-                      mobileOpen
-                        ? { top: "9px", rotate: 45 }
-                        : { top: "2px", rotate: 0 }
-                    }
-                    transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.25, ease: "easeInOut" }}
-                    className="absolute left-0 right-0 h-[2.5px] bg-[#FFFFFF] rounded-full block origin-center"
-                  />
-                  <motion.span
-                    animate={mobileOpen ? { opacity: 0, scaleX: 0.4 } : { opacity: 1, scaleX: 1 }}
-                    transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.15 }}
-                    className="absolute left-0 right-0 top-[9px] h-[2.5px] bg-[#FFFFFF] rounded-full block"
-                  />
-                  <motion.span
-                    animate={
-                      mobileOpen
-                        ? { top: "9px", rotate: -45 }
-                        : { top: "16px", rotate: 0 }
-                    }
-                    transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.25, ease: "easeInOut" }}
-                    className="absolute left-0 right-0 h-[2.5px] bg-[#FFFFFF] rounded-full block origin-center"
-                  />
-                </span>
-              </button>
-            </div>
-
-            {/* Collapsing / Expanding Mobile Drawer (350ms ease) */}
-            <AnimatePresence initial={false}>
-              {mobileOpen ? (
-                <motion.div
-                  key="mobile-drawer"
-                  initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={shouldReduceMotion ? undefined : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  className="overflow-hidden text-[#FFFFFF]"
-                >
-                  <div className="px-4 py-5 flex items-center justify-between border-b border-[#3F7C78]">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedRoute("Mobile → Login")}
-                      className="text-[17px] font-medium text-[#FFFFFF] underline cursor-pointer"
-                    >
-                      Login
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedRoute("Mobile → SIGN UP")}
-                      className="w-[110px] h-[34px] rounded-pill bg-[#FFFFFF] text-[#025450] text-[13px] font-bold tracking-[0.08em] uppercase hover:bg-[#F4F2EF] cursor-pointer"
-                    >
-                      SIGN UP
-                    </button>
-                  </div>
-
-                  <div className="divide-y divide-[#3F7C78]">
-                    {(["platform", "solutions", "partnership", "resources"] as MegaMenuKey[]).map(
-                      (key) => {
-                        const item = MEGA_MENU_DATA[key];
-                        const isOpen = activeMenu === key;
-                        return (
-                          <div key={key}>
-                            <button
-                              type="button"
-                              aria-expanded={isOpen}
-                              aria-controls={`cj-mobile-panel-${key}`}
-                              onClick={() => setActiveMenu(isOpen ? null : key)}
-                              className="w-full px-4 py-4 flex items-center justify-between text-[17px] font-medium text-[#FFFFFF] cursor-pointer"
-                            >
-                              <span>{item.label}</span>
-                              {/* Rotating CSS Chevron (100ms ease-in-out like cj.com) */}
-                              <motion.span
-                                animate={{ rotate: isOpen ? -45 : 135 }}
-                                transition={
-                                  shouldReduceMotion
-                                    ? { duration: 0 }
-                                    : { duration: 0.1, ease: "easeInOut" }
-                                }
-                                className="inline-block w-2.5 h-2.5 border-t-2 border-r-2 border-[#FFFFFF] mr-1"
-                              />
-                            </button>
-
-                            {/* Smooth Accordion Sub-items (150ms ease-in-out) */}
-                            <AnimatePresence initial={false}>
-                              {isOpen && (
-                                <motion.div
-                                  id={`cj-mobile-panel-${key}`}
-                                  initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
-                                  animate={{ height: "auto", opacity: 1 }}
-                                  exit={shouldReduceMotion ? undefined : { height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.18, ease: "easeInOut" }}
-                                  className="overflow-hidden bg-[#F9F7F4]/95 divide-y divide-black/10"
-                                >
-                                  {item.cards.map((c, idx) => (
-                                    <motion.button
-                                      key={c.title}
-                                      type="button"
-                                      initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
-                                      animate={{ opacity: 1, y: 0 }}
-                                      transition={{
-                                        duration: 0.15,
-                                        delay: shouldReduceMotion ? 0 : idx * 0.03,
-                                      }}
-                                      onClick={() => setSelectedRoute(`Mobile → ${c.title}`)}
-                                      className={`w-full text-left px-[26px] py-[14px] transition-colors cursor-pointer ${
-                                        selectedRoute.endsWith(c.title)
-                                          ? "bg-[#E2E0DE]/75 hover:bg-[#E2E0DE]"
-                                          : "hover:bg-black/5"
-                                      }`}
-                                    >
-                                      <div className="text-[15px] font-medium text-[#025450]">
-                                        {c.title}
-                                      </div>
-                                      <div className="text-[11px] font-light text-[#025450]/85 leading-snug mt-0.5">
-                                        {c.desc}
-                                      </div>
-                                    </motion.button>
-                                  ))}
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-                          </div>
-                        );
-                      }
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedRoute("Mobile → About Us")}
-                      className="w-full px-4 py-4 text-left text-[17px] font-medium text-[#FFFFFF] cursor-pointer"
-                    >
-                      About Us
-                    </button>
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="mobile-collapsed"
-                  initial={shouldReduceMotion ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="p-6 text-center text-xs text-[#FFFFFF]/80"
-                >
-                  {isEs
-                    ? "Menú cerrado. Pulsa ☰ arriba para expandir con animación."
-                    : "Drawer collapsed. Tap ☰ above to expand."}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <span className="font-mono text-[11px] px-3 py-1 rounded-pill bg-[#025450] text-[#FFFFFF]">
-            {selectedRoute}
-          </span>
-        </div>
-      )}
     </div>
   );
 }

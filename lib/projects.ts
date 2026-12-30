@@ -789,6 +789,27 @@ export const projects: Project[] = [
             alt: "CJ Mega-Menu component states, 221x84px card specs, and WCAG AA/AAA contrast checks",
             caption: "Component specs — Default/hover states, 2×2 Grid Module, and WCAG AA/AAA contrast validation",
           },
+          {
+            src: "/images/work/cj-navigation-redesign/cj-menu-platform.png",
+            width: 1240,
+            height: 500,
+            alt: "Platform 2-column mega-menu open over CJ.com page",
+            caption: "Platform — 2-column modular mega-menu over sticky #F4F2EF header",
+          },
+          {
+            src: "/images/work/cj-navigation-redesign/cj-menu-solutions.png",
+            width: 1240,
+            height: 500,
+            alt: "Solutions 2-column mega-menu open over #DBF1FA hero",
+            caption: "Solutions — Modular dropdown layered over the #DBF1FA advertiser hero",
+          },
+          {
+            src: "/images/work/cj-navigation-redesign/cj-menu-partnership.png",
+            width: 1240,
+            height: 500,
+            alt: "Partnership 2-column mega-menu open over CJ.com hero",
+            caption: "Partnership — Consistent 498px dropdown alignment across core verticals",
+          },
         ],
       },
       {

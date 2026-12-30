@@ -323,6 +323,18 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
             alt: "Especificaciones de estados del mega-menú, tarjetas 221x84px y contraste WCAG AA/AAA",
             caption: "Specs de componentes — Estados default/hover, Grid Module 2×2 y validación de contraste AA/AAA",
           },
+          {
+            alt: "Mega-menú Platform en 2 columnas abierto sobre página de CJ.com",
+            caption: "Platform — Mega-menú modular de 2 columnas sobre header sticky #F4F2EF",
+          },
+          {
+            alt: "Mega-menú Solutions en 2 columnas abierto sobre hero #DBF1FA",
+            caption: "Solutions — Desplegable modular sobre el hero #DBF1FA de anunciantes",
+          },
+          {
+            alt: "Mega-menú Partnership en 2 columnas abierto sobre hero de CJ.com",
+            caption: "Partnership — Alineación consistente de 498px entre verticales",
+          },
         ],
       },
       {

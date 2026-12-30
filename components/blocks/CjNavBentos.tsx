@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLocale } from "@/lib/i18n";
+import { CjNavMobileAutoplay } from "@/components/blocks/CjNavMobileAutoplay";
 
 export function CjNavBeforeAfter() {
   const { locale } = useLocale();
@@ -16,13 +17,16 @@ export function CjNavBeforeAfter() {
       <div className="space-y-2">
         <div className="flex items-center justify-between font-mono text-[10px]">
           <span className="text-[var(--signal)] font-semibold">
-            {isEs ? "ANTES · BARRA LINEAL SATURADA" : "BEFORE · CLUTTERED LINEAR BAR"}
+            {isEs ? "ANTES · BARRA SATURADA" : "BEFORE · CLUTTERED BAR"}
           </span>
-          <span className="text-[var(--ink-3)]">
+          <span className="text-[var(--ink-3)] hidden sm:inline">
             {isEs ? "Todo compitiendo al mismo nivel" : "Everything competing at one level"}
           </span>
+          <span className="text-[var(--ink-3)] sm:hidden">375px Mobile</span>
         </div>
-        <div className="rounded-[4px] border border-dashed border-[var(--line)] bg-[var(--surface)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 opacity-80">
+
+        {/* Desktop Before */}
+        <div className="hidden sm:flex rounded-[4px] border border-dashed border-[var(--line)] bg-[var(--surface)] px-4 py-3 flex-wrap items-center justify-between gap-2 opacity-80">
           <span className="font-semibold text-xs text-[var(--ink-2)]">CJ</span>
           <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-[var(--ink-3)] line-through">
             <span>Products</span>
@@ -45,17 +49,37 @@ export function CjNavBeforeAfter() {
             {isEs ? "Desborde / Confusión" : "Wrapping / Noise"}
           </span>
         </div>
+
+        {/* Mobile Before */}
+        <div className="sm:hidden rounded-[4px] border border-dashed border-[var(--line)] bg-[var(--surface)] p-3 space-y-2 opacity-85">
+          <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+            <span className="font-semibold text-xs text-[var(--ink-2)]">CJ</span>
+            <span className="font-mono text-[10px] text-[var(--signal)]">
+              {isEs ? "Lista plana sin jerarquía" : "Flat list · No hierarchy"}
+            </span>
+          </div>
+          <div className="font-mono text-[10px] text-[var(--ink-3)] line-through leading-relaxed">
+            Products / Solutions / Partners / About / Careers / Support / Login
+          </div>
+        </div>
       </div>
 
       {/* AFTER */}
       <div className="space-y-2">
         <div className="flex items-center justify-between font-mono text-[10px]">
           <span className="text-[var(--ok)] font-semibold">
-            {isEs ? "DESPUÉS · 2 NIVELES + 5 PILARES" : "AFTER · 2-TIER HEADER + 5 PILLARS"}
+            {isEs ? "DESPUÉS · 2 NIVELES + 5 PILARES" : "AFTER · 2-TIER + 5 PILLARS"}
           </span>
-          <span className="text-[var(--ink-3)]">98px (23px Utility + 75px Discovery)</span>
+          <span className="text-[var(--ink-3)] hidden sm:inline">
+            98px (23px Utility + 75px Discovery)
+          </span>
+          <span className="text-[var(--ink-3)] sm:hidden">
+            375px · #025450 Drawer
+          </span>
         </div>
-        <div className="rounded-[4px] border border-[#E2E0DE] bg-[#F4F2EF] overflow-hidden shadow-xs">
+
+        {/* Desktop After */}
+        <div className="hidden sm:block rounded-[4px] border border-[#E2E0DE] bg-[#F4F2EF] overflow-hidden shadow-xs">
           <div className="px-4 py-1.5 border-b border-[#E2E0DE] flex items-center justify-end gap-4 text-[10px] text-[#025450]">
             <span>EN · US</span>
             <span>Careers</span>
@@ -79,6 +103,29 @@ export function CjNavBeforeAfter() {
             <span className="px-3 py-1 rounded-pill bg-[#42BFB6] text-[#FFFFFF] text-[9px] font-bold tracking-wider">
               SIGN UP
             </span>
+          </div>
+        </div>
+
+        {/* Mobile After */}
+        <div className="sm:hidden rounded-[8px] border border-[#3F7C78] bg-[#025450] text-[#FFFFFF] overflow-hidden shadow-xs">
+          <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-[#3F7C78]">
+            <img
+              src="/images/work/cj-navigation-redesign/cj-logo-mobile.svg"
+              width={26}
+              height={26}
+              alt="CJ"
+            />
+            <span className="text-xs opacity-85">×</span>
+          </div>
+          <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-[#3F7C78]">
+            <span className="text-xs underline">Login</span>
+            <span className="px-3 py-1 rounded-pill bg-[#FFFFFF] text-[#025450] text-[9px] font-bold">
+              SIGN UP
+            </span>
+          </div>
+          <div className="px-3.5 py-2 flex items-center justify-between text-[11px] font-medium">
+            <span>Platform · Solutions · Partnership · Resources</span>
+            <span className="font-mono text-[10px] opacity-75">⌄</span>
           </div>
         </div>
       </div>
@@ -296,38 +343,36 @@ export function CjNavMobileShowcase() {
         />
       </div>
 
-      {/* 2-Column Mobile Duo: Hand iPhone Mockup + Full Animated Drawer GIF (no crop) */}
+      {/* 2-Column Mobile Showcase: Team Context (Portrait on Desktop, Landscape on Mobile) + Auto-Playing iPhone Mockup */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
         <div className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]">
           <Image
-            src="/images/work/cj-navigation-redesign/04-iphone-drawer-hand.png"
-            width={620}
-            height={756}
+            src="/images/work/cj-navigation-redesign/02-team-collab-portrait.jpg"
+            width={1008}
+            height={2000}
             alt={
               isEs
-                ? "iPhone mostrando el drawer móvil de navegación en verde oscuro"
-                : "iPhone displaying the dark-green CJ mobile navigation drawer"
+                ? "Equipo de CJ colaborando alrededor de un portátil"
+                : "CJ team members collaborating around a laptop"
             }
-            className="w-full h-full object-cover"
+            className="hidden sm:block w-full h-full object-cover"
             sizes="(max-width: 640px) 100vw, 410px"
+          />
+          <Image
+            src="/images/work/cj-navigation-redesign/02-team-collab.jpg"
+            width={2400}
+            height={1600}
+            alt={
+              isEs
+                ? "Equipo de CJ colaborando alrededor de un portátil"
+                : "CJ team members collaborating around a laptop"
+            }
+            className="sm:hidden w-full h-auto block"
+            sizes="100vw"
           />
         </div>
 
-        <div className="w-full rounded-[4px] border border-[var(--line)] bg-[#025450] overflow-hidden flex items-center justify-center p-2">
-          <Image
-            src="/images/work/cj-navigation-redesign/13-mobile-drawer.gif"
-            width={416}
-            height={880}
-            unoptimized
-            alt={
-              isEs
-                ? "Interacción animada del drawer móvil de navegación"
-                : "Animated mobile drawer navigation interaction"
-            }
-            className="w-full max-w-[260px] h-auto block"
-            sizes="(max-width: 640px) 100vw, 260px"
-          />
-        </div>
+        <CjNavMobileAutoplay />
       </div>
     </div>
   );
