@@ -236,19 +236,35 @@ export function HomeHero() {
           <div className="relative aspect-[16/10] bg-[var(--bg-2)]">
             {featured.map((p, idx) =>
               p.heroImage ? (
-                <Image
-                  key={p.slug}
-                  src={p.heroImage.src}
-                  width={p.heroImage.width}
-                  height={p.heroImage.height}
-                  alt={p.heroImage.alt}
-                  quality={95}
-                  priority
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${
-                    idx === floatingIndex ? "opacity-100" : "opacity-0"
-                  }`}
-                  sizes="290px"
-                />
+                p.heroImage.placeholder ? (
+                  <div
+                    key={p.slug}
+                    className={`absolute inset-0 w-full h-full flex flex-col items-center justify-center text-center px-4 bg-[var(--bg-2)] transition-opacity duration-200 ${
+                      idx === floatingIndex ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <span className="font-mono text-[9px] text-[var(--signal)] tracking-wider">
+                      PLACEHOLDER · NEW VISUAL
+                    </span>
+                    <span className="text-[11px] font-medium text-[var(--ink)] mt-1 line-clamp-2">
+                      {p.heroImage.placeholder.title}
+                    </span>
+                  </div>
+                ) : (
+                  <Image
+                    key={p.slug}
+                    src={p.heroImage.src}
+                    width={p.heroImage.width}
+                    height={p.heroImage.height}
+                    alt={p.heroImage.alt}
+                    quality={95}
+                    priority
+                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${
+                      idx === floatingIndex ? "opacity-100" : "opacity-0"
+                    }`}
+                    sizes="290px"
+                  />
+                )
               ) : null,
             )}
           </div>

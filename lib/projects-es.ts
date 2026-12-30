@@ -22,10 +22,13 @@ type ProjectTranslation = Partial<
     | "context"
   >
 > & {
+  heroImage?: Partial<Pick<CaseImage, "alt" | "caption">> & { placeholder?: { title: string; spec: string } };
   introImages?: Array<Partial<Pick<CaseImage, "alt" | "caption">> & { placeholder?: { title: string; spec: string } }>;
   introVideos?: Array<Pick<CaseVideo, "caption">>;
+  problemImages?: Array<Partial<Pick<CaseImage, "alt" | "caption">> & { placeholder?: { title: string; spec: string } }>;
   steps?: StepTranslation[];
   decisions?: Array<Partial<CaseDecision>>;
+  decisionImages?: Array<Partial<Pick<CaseImage, "alt" | "caption">> & { placeholder?: { title: string; spec: string } }>;
   metrics?: Array<Partial<CaseMetric>>;
 };
 
@@ -390,40 +393,139 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
 
   "torre-remote-hiring": {
     title: "Remote Hiring by Torre",
-    subtitle: "Sistema visual de alto contraste y experiencia web enfocada en conversión para un bootcamp de talento en LatAm.",
-    role: "Diseñador UI / Visual",
+    eyebrow: "Torre · Branding de Evento y Web Editorial",
+    subtitle: "Sistema de marca editorial y landing de un solo CTA para un bootcamp global de contratación remota.",
+    role: "Diseñador UI / Visual Senior",
     timeline: "3 Meses",
-    tools: ["Figma", "Identidad Visual", "UI de Conversión", "Sistema de Landing"],
-    headlineResult: "Arquitectura de landing enfocada en conversión e identidad de alto contraste frente a la fatiga de webinars",
+    tools: ["Figma", "Design Tokens", "UI Editorial", "Arquitectura de Conversión", "Sistema de Marca"],
+    headlineResult: "Re-arquitectura editorial pasando de púrpura saturado a un sistema disciplinado con acento #4F1CE8",
+    heroImage: {
+      alt: "Remote Hiring Bootcamp by Torre — Mockup Hero en Studio Display",
+    },
     problem:
-      "Tras la pandemia, LinkedIn se llenó de webinars genéricos en azul corporativo. Torre necesitaba posicionar su Remote Hiring Bootcamp como una experiencia vibrante e imperdible para líderes de talento en LatAm.",
+      "Tras la pandemia, LinkedIn se saturó de webinars genéricos en azul corporativo—y nuestra primera iteración todo en púrpura seguía compitiendo con la lectura editorial.",
     context:
-      "Trabajamos junto a Product y Marketing Managers para crear un sistema visual distintivo y un flujo de registro enfocado en un único objetivo.",
+      "Junto a Product y Marketing Managers posicionamos el bootcamp bilingüe de 3 días (24–26 de julio) como una experiencia formativa de alto nivel—evolucionando hacia un lienzo Warm Cream donde el púrpura de Torre (#4F1CE8) actúa estrictamente como señal de conversión.",
+    problemImages: [
+      {
+        alt: "Comparativa antes y después entre v1 todo púrpura y Versión B editorial Warm Cream con acento Torre Purple",
+        caption: "Evolución: v1 todo púrpura (izquierda) → Versión B editorial Warm Cream con disciplina de acento #4F1CE8 (derecha).",
+      },
+      {
+        alt: "Fotografía conceptual de diferenciación de marca y collage editorial",
+        placeholder: {
+          title: "Diferenciación de Marca · Collage Fotográfico Editorial",
+          spec: "1672 × 960 · Fotografía conceptual de silla púrpura y escenas reales de recruiters y candidatos",
+        },
+      },
+    ],
     steps: [
       {
-        phase: "Estrategia Visual",
-        title: "Romper el Cliché del Azul Corporativo",
-        summary: "Combinamos púrpura eléctrico (#6124DC) con amarillo de alta visibilidad (#FFDD04) y Plus Jakarta Sans, proyectando energía cumpliendo ratios estrictos de contraste.",
-        specNote: "CONTRASTE: AAA ALTA VISIBILIDAD",
+        phase: "Estrategia Visual y Tokens",
+        title: "Torre Purple Estrictamente como Señal de Acción",
+        summary:
+          "Reemplazamos el púrpura de pared a pared por superficies Warm Cream (#F5F0E6) y Charcoal (#181715) con Plus Jakarta Sans. Reservamos el púrpura eléctrico (#4F1CE8 / #3D0DFC) exclusivamente para CTAs primarios, pills activos y lavanda #EFEAFF en 14 variables semánticas.",
+        specNote: "14 TOKENS · PLUS JAKARTA SANS · GRILLA 8PT",
+        images: [
+          {
+            alt: "Design System Versión B con 14 variables semánticas de color, escala tipográfica y ritmo 8pt",
+            caption: "Fundamentos: 14 variables semánticas de color, escala Plus Jakarta Sans y grilla espacial de 8pt.",
+          },
+          {
+            alt: "Controles interactivos Versión B y módulos reutilizables de página",
+            caption: "Controles con estados definidos junto a módulos Track Card, Agenda Row y Metric Bento.",
+          },
+        ],
       },
       {
         phase: "Arquitectura de Conversión",
-        title: "Registro Sticky y Prueba Social Progresiva",
-        summary: "Mantuvimos el CTA de registro persistente en viewport y secuenciamos credenciales de speakers e insights para resolver objeciones al hacer scroll.",
-        specNote: "REGISTRO SIN FRICCIÓN",
+        title: "Un Único CTA en Hero e IA Dual-Track",
+        summary:
+          "Consolidamos tres botones que competían arriba del pliegue en una sola acción ('Save my free seat →'), respaldada por una barra de prueba social en escala de grises (Google, Microsoft, NordVPN, The Guardian) y tarjetas Dual-Track que separan Recruiters y Job Seekers.",
+        specNote: "3 CTAS → 1 META · DUAL-TRACK",
+        images: [
+          {
+            alt: "Tarjetas Dual-Track Playbooks separando Recruiters y Candidatos",
+            caption: "Tarjetas Dual-Track de igual altura (Recruiters vs. Job Seekers) acompañadas de fotografía editorial.",
+          },
+          {
+            alt: "Bento Grid editorial de valor con tarjetas de resultados en tonos pastel",
+            caption: "Bento Grid en tonos pastel traduciendo los aprendizajes del bootcamp en bloques escaneables.",
+          },
+          {
+            alt: "Mockup de estudio en perspectiva Desktop y Mobile",
+            placeholder: {
+              title: "Mockup en Perspectiva Desktop + Mobile",
+              spec: "1672 × 1040 · Composición en ángulo combinando la landing de 1440px con el flujo mobile de 390px",
+            },
+          },
+        ],
+      },
+      {
+        phase: "Agenda Editorial y Speakers",
+        title: "Agenda de 3 Días Escaneable y Retratos Cutout",
+        summary:
+          "Rediseñamos el cronograma denso en una agenda editorial híbrida con tabs por día (Thu 24–Sat 26), sesión en vivo destacada en #4F1CE8 y retratos B&N cutout de speakers sobre bloques pastel.",
+        specNote: "3 DÍAS · EN & ES · SISTEMA CUTOUT B&N",
+        images: [
+          {
+            alt: "Agenda editorial interactiva Versión B con cronograma de 3 días y panel de keynote en vivo",
+            caption: "Agenda híbrida con tabs por día, filtros por track y foco en la keynote en vivo #4F1CE8.",
+          },
+          {
+            alt: "Grilla de speakers B&N cutout sobre tarjetas pastel editoriales",
+            caption: "Retratos cutout B&N unificados sobre bloques pastel editoriales.",
+          },
+        ],
+      },
+      {
+        phase: "Paridad Mobile y Handoff",
+        title: "Mobile-First 390px y Material Autogestionable",
+        summary:
+          "Llevamos paridad 1:1 de tokens hasta 390px con áreas táctiles de 48px, junto a módulos reutilizables en Figma (Track Card, Agenda Row, Metric Bento) y guías de marca para que marketing produjera 15+ decks de speakers, badges y guías PDF sin fricción.",
+        specNote: "PARIDAD 390PX · 15+ DECKS DE SPEAKERS",
+        images: [
+          {
+            alt: "Tira de tres pantallas mobile 390px mostrando Hero, Dual-Track y Agenda",
+            caption: "Viewport mobile 390px: captura de registro en hero, tracks apilados y tarjeta de agenda en vivo.",
+          },
+          {
+            alt: "Presentaciones de speakers, badges para LinkedIn y guías PDF del bootcamp",
+            placeholder: {
+              title: "Colateral del Evento · Decks, Badges y Guías PDF",
+              spec: "1672 × 960 · Muestra de 15+ plantillas de slides, credenciales para LinkedIn y workbooks descargables",
+            },
+          },
+        ],
       },
     ],
     decisions: [
       {
-        title: "Registro persistente en el viewport",
-        rationale: "Los usuarios decidían inscribirse a mitad del scroll tras leer los temas de los speakers.",
-        outcome: "Cero retroceso de scroll requerido para completar la conversión.",
+        title: "1 único CTA primario en el hero",
+        rationale: "Tres botones compitiendo arriba del pliegue diluían la atención y generaban fatiga de decisión.",
+        outcome: "Unificamos el hero en un único pill de registro ('Save my free seat →') con metadata clara de fecha y perks.",
+      },
+      {
+        title: "Torre Purple estrictamente como acento (Modo Versión B)",
+        rationale: "Los fondos completamente púrpura reducían el confort de lectura en secciones extensas.",
+        outcome: "Mantuvimos Warm Cream (#F5F0E6) para legibilidad editorial preservando la identidad de Torre en acciones #4F1CE8.",
+      },
+      {
+        title: "División Dual-Track antes de la agenda",
+        rationale: "Recruiters y candidatos necesitaban claridad inmediata sobre su ruta antes de explorar las charlas.",
+        outcome: "Ubicamos las tarjetas de Track justo después de la prueba social, eliminando ambigüedad.",
+      },
+    ],
+    decisionImages: [
+      {
+        alt: "CTA final en Charcoal y Footer elevado en Cream de la Versión B",
+        caption: "Tarjeta final de conversión en Charcoal de alto contraste junto a un footer limpio en Cream elevado.",
       },
     ],
     metrics: [
-      { value: "LatAm", label: "Despliegue regional para profesionales de talento", spec: "ALCANCE CAMPAÑA" },
-      { value: "Sticky", label: "Arquitectura de registro sin retorno de scroll", spec: "UI CONVERSIÓN" },
-      { value: "3 Meses", label: "Identidad visual y lanzamiento web de punta a punta", spec: "PUBLICADO" },
+      { value: "2 Rutas", label: "Arquitectura dedicada para Recruiters y Candidatos", spec: "IA DUAL-PATH" },
+      { value: "14 Tokens", label: "Variables semánticas en Figma con modo Versión B Purple", spec: "DESIGN SYSTEM" },
+      { value: "15+ Decks", label: "Plantillas autogestionables, badges y guías PDF", spec: "HANDOFF MARKETING" },
     ],
   },
 };
@@ -446,6 +548,34 @@ export function getLocalizedProject(project: Project, locale: Locale): Project {
     headlineResult: tr.headlineResult ?? project.headlineResult,
     problem: tr.problem ?? project.problem,
     context: tr.context ?? project.context,
+    heroImage: project.heroImage && tr.heroImage
+      ? {
+          ...project.heroImage,
+          alt: tr.heroImage.alt ?? project.heroImage.alt,
+          caption: tr.heroImage.caption ?? project.heroImage.caption,
+          placeholder: tr.heroImage.placeholder ?? project.heroImage.placeholder,
+        }
+      : project.heroImage,
+    problemImages: project.problemImages?.map((img, i) => {
+      const imgTr = tr.problemImages?.[i];
+      if (!imgTr) return img;
+      return {
+        ...img,
+        alt: imgTr.alt ?? img.alt,
+        caption: imgTr.caption ?? img.caption,
+        placeholder: imgTr.placeholder ?? img.placeholder,
+      };
+    }),
+    decisionImages: project.decisionImages?.map((img, i) => {
+      const imgTr = tr.decisionImages?.[i];
+      if (!imgTr) return img;
+      return {
+        ...img,
+        alt: imgTr.alt ?? img.alt,
+        caption: imgTr.caption ?? img.caption,
+        placeholder: imgTr.placeholder ?? img.placeholder,
+      };
+    }),
     introImages: project.introImages?.map((img, i) => {
       const imgTr = tr.introImages?.[i];
       if (!imgTr) return img;

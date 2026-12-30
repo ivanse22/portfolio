@@ -141,27 +141,44 @@ export function CaseStudyView({
 
           <div className="mt-12">
             {project.heroImage ? (
-              <div
-                style={
-                  project.heroImage.width / project.heroImage.height >= 2
-                    ? { aspectRatio: `${project.heroImage.width} / ${project.heroImage.height}` }
-                    : undefined
-                }
-                className={`w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] ${
-                  project.heroImage.width / project.heroImage.height >= 2 ? "" : "aspect-[16/10]"
-                }`}
-              >
-                <Image
-                  src={project.heroImage.src}
-                  width={project.heroImage.width}
-                  height={project.heroImage.height}
-                  alt={project.heroImage.alt}
-                  quality={95}
-                  priority
-                  className="w-full h-full object-cover"
-                  sizes="(max-width: 1440px) 100vw, 1360px"
-                />
-              </div>
+              project.heroImage.placeholder ? (
+                <div
+                  style={{ aspectRatio: `${project.heroImage.width} / ${project.heroImage.height}` }}
+                  className="w-full rounded-[4px] border border-dashed border-[var(--line)] bg-[var(--bg-2)] flex flex-col items-center justify-center text-center px-6 py-12 gap-2"
+                >
+                  <span className="font-mono text-[11px] text-[var(--signal)] tracking-wider">
+                    PLACEHOLDER · NEW VISUAL
+                  </span>
+                  <div className="text-base md:text-lg font-semibold tracking-tight text-[var(--ink)]">
+                    {project.heroImage.placeholder.title}
+                  </div>
+                  <p className="font-mono text-xs text-[var(--ink-2)] max-w-xl leading-relaxed">
+                    {project.heroImage.placeholder.spec}
+                  </p>
+                </div>
+              ) : (
+                <div
+                  style={
+                    project.heroImage.width / project.heroImage.height >= 2
+                      ? { aspectRatio: `${project.heroImage.width} / ${project.heroImage.height}` }
+                      : undefined
+                  }
+                  className={`w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] ${
+                    project.heroImage.width / project.heroImage.height >= 2 ? "" : "aspect-[16/10]"
+                  }`}
+                >
+                  <Image
+                    src={project.heroImage.src}
+                    width={project.heroImage.width}
+                    height={project.heroImage.height}
+                    alt={project.heroImage.alt}
+                    quality={95}
+                    priority
+                    className="w-full h-full object-cover"
+                    sizes="(max-width: 1440px) 100vw, 1360px"
+                  />
+                </div>
+              )
             ) : (
               <BlueprintDiagram type={project.diagramType} specCode={project.specCode} size="lg" />
             )}
@@ -311,7 +328,16 @@ export function CaseStudyView({
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div className="w-full aspect-[410/500] rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] flex flex-col items-center justify-center text-center">
+                            <div
+                              style={
+                                project.problemBento.left
+                                  ? { aspectRatio: `${project.problemBento.left.width} / ${project.problemBento.left.height}` }
+                                  : undefined
+                              }
+                              className={`w-full sm:h-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] flex flex-col items-center justify-center text-center ${
+                                project.problemBento.left ? "" : "aspect-[410/500]"
+                              }`}
+                            >
                               {project.problemBento.left ? (
                                 <Image
                                   src={project.problemBento.left.src}
@@ -331,7 +357,16 @@ export function CaseStudyView({
                             </div>
 
                             <div className="grid grid-rows-2 gap-4">
-                              <div className="w-full aspect-[410/242] rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] flex flex-col items-center justify-center text-center">
+                              <div
+                                style={
+                                  project.problemBento.rightTop
+                                    ? { aspectRatio: `${project.problemBento.rightTop.width} / ${project.problemBento.rightTop.height}` }
+                                    : undefined
+                                }
+                                className={`w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] flex flex-col items-center justify-center text-center ${
+                                  project.problemBento.rightTop ? "" : "aspect-[410/242]"
+                                }`}
+                              >
                                 {project.problemBento.rightTop ? (
                                   project.problemBento.rightTop.video ? (
                                     <video
@@ -364,7 +399,16 @@ export function CaseStudyView({
                                 )}
                               </div>
 
-                              <div className="w-full aspect-[410/242] rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] flex flex-col items-center justify-center text-center">
+                              <div
+                                style={
+                                  project.problemBento.rightBottomGif
+                                    ? { aspectRatio: `${project.problemBento.rightBottomGif.width} / ${project.problemBento.rightBottomGif.height}` }
+                                    : undefined
+                                }
+                                className={`w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] flex flex-col items-center justify-center text-center ${
+                                  project.problemBento.rightBottomGif ? "" : "aspect-[410/242]"
+                                }`}
+                              >
                                 {project.problemBento.rightBottomGif ? (
                                   <Image
                                     src={project.problemBento.rightBottomGif.src}

@@ -113,17 +113,31 @@ export function ProjectPlate({ project: rawProject, total }: { project: Project;
           <div className="w-full aspect-[16/10]">
             <RevealFrame className="w-full h-full">
               {project.heroImage ? (
-                <div className="relative w-full h-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]">
-                  <Image
-                    src={project.heroImage.src}
-                    width={project.heroImage.width}
-                    height={project.heroImage.height}
-                    alt={project.heroImage.alt}
-                    quality={95}
-                    className="plate-photo w-full h-full object-cover"
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                  />
-                </div>
+                project.heroImage.placeholder ? (
+                  <div className="w-full h-full rounded-[4px] border border-dashed border-[var(--line)] bg-[var(--bg-2)] flex flex-col items-center justify-center text-center px-6 py-8 gap-2">
+                    <span className="font-mono text-[11px] text-[var(--signal)] tracking-wider">
+                      PLACEHOLDER · NEW VISUAL
+                    </span>
+                    <div className="text-base md:text-lg font-semibold tracking-tight text-[var(--ink)]">
+                      {project.heroImage.placeholder.title}
+                    </div>
+                    <p className="font-mono text-xs text-[var(--ink-2)] max-w-md leading-relaxed">
+                      {project.heroImage.placeholder.spec}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="relative w-full h-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]">
+                    <Image
+                      src={project.heroImage.src}
+                      width={project.heroImage.width}
+                      height={project.heroImage.height}
+                      alt={project.heroImage.alt}
+                      quality={95}
+                      className="plate-photo w-full h-full object-cover"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                    />
+                  </div>
+                )
               ) : (
                 <BlueprintDiagram
                   type={project.diagramType}
