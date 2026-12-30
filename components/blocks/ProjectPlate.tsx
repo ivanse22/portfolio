@@ -119,6 +119,7 @@ export function ProjectPlate({ project: rawProject, total }: { project: Project;
                     width={project.heroImage.width}
                     height={project.heroImage.height}
                     alt={project.heroImage.alt}
+                    quality={95}
                     className="plate-photo w-full h-full object-cover"
                     sizes="(max-width: 1024px) 100vw, 58vw"
                   />

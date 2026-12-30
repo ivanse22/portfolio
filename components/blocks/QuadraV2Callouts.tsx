@@ -124,6 +124,7 @@ export function QuadraV2Callouts() {
               width={838}
               height={1430}
               alt="Quadra Home v2 validated interface"
+              quality={95}
               className="w-full h-full object-cover object-top block select-none"
               sizes="320px"
             />

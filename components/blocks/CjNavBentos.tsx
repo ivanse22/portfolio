@@ -340,6 +340,7 @@ export function CjNavMobileShowcase() {
           src="/images/work/cj-navigation-redesign/03-mobile-drawer-redlines.png"
           width={841}
           height={300}
+          quality={95}
           alt={
             isEs
               ? "Acordeón del drawer móvil y redlines de padding en Figma"
@@ -357,6 +358,7 @@ export function CjNavMobileShowcase() {
             src="/images/work/cj-navigation-redesign/02-team-collab-portrait.jpg"
             width={1008}
             height={2000}
+            quality={95}
             alt={
               isEs
                 ? "Equipo de CJ colaborando alrededor de un portátil"
@@ -369,6 +371,7 @@ export function CjNavMobileShowcase() {
             src="/images/work/cj-navigation-redesign/02-team-collab.jpg"
             width={2400}
             height={1600}
+            quality={95}
             alt={
               isEs
                 ? "Equipo de CJ colaborando alrededor de un portátil"

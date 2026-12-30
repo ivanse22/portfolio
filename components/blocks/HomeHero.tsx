@@ -242,6 +242,7 @@ export function HomeHero() {
                   width={p.heroImage.width}
                   height={p.heroImage.height}
                   alt={p.heroImage.alt}
+                  quality={95}
                   priority
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${
                     idx === floatingIndex ? "opacity-100" : "opacity-0"

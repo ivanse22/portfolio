@@ -78,6 +78,7 @@ function CaseVisual({ img }: { img: CaseImage }) {
               width={img.width}
               height={img.height}
               alt={img.alt}
+              quality={95}
               unoptimized={img.src.endsWith(".gif")}
               className="w-full h-auto block"
               sizes="(max-width: 1024px) 100vw, 836px"
@@ -155,6 +156,7 @@ export function CaseStudyView({
                   width={project.heroImage.width}
                   height={project.heroImage.height}
                   alt={project.heroImage.alt}
+                  quality={95}
                   priority
                   className="w-full h-full object-cover"
                   sizes="(max-width: 1440px) 100vw, 1360px"
@@ -296,6 +298,7 @@ export function CaseStudyView({
                                 width={project.problemBento.top.width}
                                 height={project.problemBento.top.height}
                                 alt={project.problemBento.top.alt}
+                                quality={95}
                                 className="w-full h-full object-cover"
                                 sizes="(max-width: 1024px) 100vw, 836px"
                               />
@@ -315,6 +318,7 @@ export function CaseStudyView({
                                   width={project.problemBento.left.width}
                                   height={project.problemBento.left.height}
                                   alt={project.problemBento.left.alt}
+                                  quality={95}
                                   className="w-full h-full object-cover"
                                   sizes="(max-width: 640px) 100vw, 410px"
                                 />
@@ -346,7 +350,8 @@ export function CaseStudyView({
                                       width={project.problemBento.rightTop.width}
                                       height={project.problemBento.rightTop.height}
                                       alt={project.problemBento.rightTop.alt}
-                                      unoptimized
+                                      quality={95}
+                                      unoptimized={project.problemBento.rightTop.src.endsWith(".gif")}
                                       className="w-full h-full object-cover"
                                       sizes="(max-width: 640px) 100vw, 410px"
                                     />
@@ -366,7 +371,8 @@ export function CaseStudyView({
                                     width={project.problemBento.rightBottomGif.width}
                                     height={project.problemBento.rightBottomGif.height}
                                     alt={project.problemBento.rightBottomGif.alt}
-                                    unoptimized
+                                    quality={95}
+                                    unoptimized={project.problemBento.rightBottomGif.src.endsWith(".gif")}
                                     className="w-full h-full object-cover"
                                     sizes="(max-width: 640px) 100vw, 410px"
                                   />
@@ -437,6 +443,7 @@ export function CaseStudyView({
                                 width={step.images[0].width}
                                 height={step.images[0].height}
                                 alt={step.images[0].alt}
+                                quality={95}
                                 unoptimized={step.images[0].src.endsWith(".gif")}
                                 className="w-full h-auto max-h-[260px] object-contain block"
                                 sizes="(max-width: 768px) 100vw, 320px"

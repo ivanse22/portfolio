@@ -451,6 +451,7 @@ export function AboutView() {
                   alt="Ivan Sierra — Senior UI/UX & Experience Designer"
                   width={1101}
                   height={1621}
+                  quality={95}
                   priority
                   className="w-full h-full object-cover object-top"
                   sizes="(max-width: 1024px) 340px, 420px"
