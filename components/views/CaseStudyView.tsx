@@ -9,6 +9,14 @@ import { QuadraComponentBento } from "@/components/blocks/QuadraComponentBento";
 import { QuadraEquationBanner } from "@/components/blocks/QuadraEquationBanner";
 import { QuadraResearchInsights } from "@/components/blocks/QuadraResearchInsights";
 import { QuadraV2Callouts } from "@/components/blocks/QuadraV2Callouts";
+import {
+  CjNavBeforeAfter,
+  CjNavSpecsBento,
+  CjNavMobileShowcase,
+  CjNavResultBento,
+} from "@/components/blocks/CjNavBentos";
+import { CjNavBlueprint } from "@/components/blocks/CjNavBlueprint";
+import { CjNavPrototype } from "@/components/blocks/CjNavPrototype";
 import { Rise } from "@/components/motion/Reveal";
 import { projects, type CaseImage, type Project } from "@/lib/projects";
 import { getLocalizedProject } from "@/lib/projects-es";
@@ -23,6 +31,18 @@ function CaseVisual({ img }: { img: CaseImage }) {
         <QuadraResearchInsights />
       ) : img.src === "component://quadra-v2-callouts" ? (
         <QuadraV2Callouts />
+      ) : img.src === "component://cj-nav-before-after" ? (
+        <CjNavBeforeAfter />
+      ) : img.src === "component://cj-nav-specs-bento" ? (
+        <CjNavSpecsBento />
+      ) : img.src === "component://cj-nav-mobile-showcase" ? (
+        <CjNavMobileShowcase />
+      ) : img.src === "component://cj-nav-result-bento" ? (
+        <CjNavResultBento />
+      ) : img.src === "component://cj-nav-blueprint" ? (
+        <CjNavBlueprint />
+      ) : img.src === "component://cj-nav-prototype" ? (
+        <CjNavPrototype />
       ) : img.placeholder ? (
         <div
           style={{ aspectRatio: `${img.width} / ${img.height}` }}
@@ -120,7 +140,16 @@ export function CaseStudyView({
 
           <div className="mt-12">
             {project.heroImage ? (
-              <div className="w-full aspect-[16/10] rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]">
+              <div
+                style={
+                  project.heroImage.width / project.heroImage.height >= 2
+                    ? { aspectRatio: `${project.heroImage.width} / ${project.heroImage.height}` }
+                    : undefined
+                }
+                className={`w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)] ${
+                  project.heroImage.width / project.heroImage.height >= 2 ? "" : "aspect-[16/10]"
+                }`}
+              >
                 <Image
                   src={project.heroImage.src}
                   width={project.heroImage.width}
@@ -256,16 +285,7 @@ export function CaseStudyView({
 
                   {project.problemImages && project.problemImages.length > 0 && (
                     <div className="space-y-6 pt-4">
-                      <div className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]">
-                        <Image
-                          src={project.problemImages[0].src}
-                          width={project.problemImages[0].width}
-                          height={project.problemImages[0].height}
-                          alt={project.problemImages[0].alt}
-                          className="w-full h-auto block"
-                          sizes="(max-width: 1024px) 100vw, 836px"
-                        />
-                      </div>
+                      <CaseVisual img={project.problemImages[0]} />
 
                       {project.problemBento && (
                         <div className="grid gap-4">
@@ -367,19 +387,7 @@ export function CaseStudyView({
                       )}
 
                       {project.problemImages.slice(1).map((img) => (
-                        <div
-                          key={img.src}
-                          className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]"
-                        >
-                          <Image
-                            src={img.src}
-                            width={img.width}
-                            height={img.height}
-                            alt={img.alt}
-                            className="w-full h-auto block"
-                            sizes="(max-width: 1024px) 100vw, 836px"
-                          />
-                        </div>
+                        <CaseVisual key={img.src} img={img} />
                       ))}
                     </div>
                   )}
@@ -407,29 +415,71 @@ export function CaseStudyView({
               <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
                 {project.steps.map((step) => (
                   <Rise key={step.index} className="py-8 space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-                      <div className="md:col-span-4 space-y-1">
-                        <span className="font-mono text-xs text-[var(--ink-3)]">
-                          {step.index} · {step.phase}
-                        </span>
-                        <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>
-                      </div>
-                      <div className="md:col-span-8 space-y-2">
-                        <p className="text-sm md:text-base text-[var(--ink-2)] leading-relaxed">
-                          {step.summary}
-                        </p>
-                        <span className="inline-block font-mono text-[11px] text-[var(--ink-3)]">
-                          {step.specNote}
-                        </span>
-                      </div>
-                    </div>
+                    {project.compactStepMedia && step.images && step.images.length > 0 ? (
+                      <>
+                        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                          <div className="md:col-span-7 space-y-2">
+                            <span className="font-mono text-xs text-[var(--ink-3)] block">
+                              {step.index} · {step.phase}
+                            </span>
+                            <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>
+                            <p className="text-sm md:text-base text-[var(--ink-2)] leading-relaxed pt-1">
+                              {step.summary}
+                            </p>
+                            <span className="inline-block font-mono text-[11px] text-[var(--ink-3)] pt-1">
+                              {step.specNote}
+                            </span>
+                          </div>
+                          <div className="md:col-span-5 flex md:justify-end">
+                            <div className="w-full max-w-[320px] rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]">
+                              <Image
+                                src={step.images[0].src}
+                                width={step.images[0].width}
+                                height={step.images[0].height}
+                                alt={step.images[0].alt}
+                                unoptimized={step.images[0].src.endsWith(".gif")}
+                                className="w-full h-auto max-h-[260px] object-contain block"
+                                sizes="(max-width: 768px) 100vw, 320px"
+                              />
+                            </div>
+                          </div>
+                        </div>
 
-                    {step.images && step.images.length > 0 && (
-                      <div className="space-y-6">
-                        {step.images.map((img) => (
-                          <CaseVisual key={img.src} img={img} />
-                        ))}
-                      </div>
+                        {step.images.length > 1 && (
+                          <div className="space-y-6 pt-2">
+                            {step.images.slice(1).map((img) => (
+                              <CaseVisual key={img.src} img={img} />
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                          <div className="md:col-span-4 space-y-1">
+                            <span className="font-mono text-xs text-[var(--ink-3)]">
+                              {step.index} · {step.phase}
+                            </span>
+                            <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>
+                          </div>
+                          <div className="md:col-span-8 space-y-2">
+                            <p className="text-sm md:text-base text-[var(--ink-2)] leading-relaxed">
+                              {step.summary}
+                            </p>
+                            <span className="inline-block font-mono text-[11px] text-[var(--ink-3)]">
+                              {step.specNote}
+                            </span>
+                          </div>
+                        </div>
+
+                        {step.images && step.images.length > 0 && (
+                          <div className="space-y-6">
+                            {step.images.map((img) => (
+                              <CaseVisual key={img.src} img={img} />
+                            ))}
+                          </div>
+                        )}
+                      </>
                     )}
 
                     {step.videos && step.videos.length > 0 && (
@@ -479,19 +529,7 @@ export function CaseStudyView({
               {project.decisionImages && project.decisionImages.length > 0 && (
                 <div className="space-y-6 pt-4">
                   {project.decisionImages.map((img) => (
-                    <div
-                      key={img.src}
-                      className="w-full rounded-[4px] border border-[var(--line)] overflow-hidden bg-[var(--bg-2)]"
-                    >
-                      <Image
-                        src={img.src}
-                        width={img.width}
-                        height={img.height}
-                        alt={img.alt}
-                        className="w-full h-auto block"
-                        sizes="(max-width: 1024px) 100vw, 836px"
-                      />
-                    </div>
+                    <CaseVisual key={img.src} img={img} />
                   ))}
                 </div>
               )}

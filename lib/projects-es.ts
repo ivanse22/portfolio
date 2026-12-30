@@ -285,112 +285,94 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
 
   "cj-navigation-redesign": {
     title: "Rediseño de Navegación Global CJ",
-    subtitle: "Reestructuración de arquitectura de información y sistema de mega-menú responsive para 3 nuevos pilares de negocio.",
+    subtitle: "Reestructuración de la arquitectura de información de CJ.com y sistema de mega-menú responsive para absorber 3 nuevos pilares de negocio sin saturar la barra superior.",
     role: "Diseñador UI/UX",
     timeline: "3 Meses",
     tools: ["Arquitectura de Información", "Figma", "Prototipado Interactivo", "Design System"],
-    headlineResult: "Mega-menú categórico y drawer móvil escalando en 3 nuevas verticales estratégicas",
-    introImages: [
-      {
-        alt: "Especificación de estados hover del mega-menú y módulo de grilla 2x2",
-        caption: "Spec de componentes — Estados default vs. hover y anatomía del Grid Module 2×2",
-      },
-      {
-        alt: "Equipo de CJ colaborando alrededor de un portátil",
-        caption: "Alineación transversal entre producto, marca e ingeniería",
-      },
-    ],
+    headlineResult: "7 dominios de contenido consolidados en 5 rutas principales—escalando 3 nuevas verticales con paridad 1:1 entre desktop y móvil",
     problem:
-      "Con la expansión de CJ hacia 3 nuevos pilares de servicio, la navegación lineal anterior quedó saturada y obsoleta, obligando a los usuarios a adivinar entre enlaces corporativos y flujos de producto.",
+      "Cuando CJ pasó de una oferta única a 3 nuevos pilares estratégicos de servicio, la navegación lineal anterior colapsó. Enlaces corporativos (Nosotros, Carreras), utilidades (Login, Soporte) y verticales de producto competían al mismo nivel visual—generando desbordes en el header, menús sin salida y cero claridad para compradores con alta intención.",
     context:
-      "Necesitábamos una arquitectura de navegación con alta descubribilidad sin sacrificar claridad visual en desktop y móvil.",
+      "En un sprint de 3 meses audité el sitemap completo de CJ.com y diseñé un sistema de navegación en dos niveles—equilibrando la descubribilidad de los 3 nuevos pilares con una orientación rápida y predecible en desktop y móvil.",
     steps: [
       {
         phase: "El Reto de AI",
-        title: "Separar lo Corporativo de la Intención de Uso",
-        summary: "Auditamos todo el sitemap y reemplazamos la lista plana por una jerarquía categórica que separa tareas primarias de nodos corporativos.",
-        specNote: "REESTRUCTURA DE SITEMAP",
+        title: "Destilar una Auditoría de 7 Columnas en 5 Rutas Principales",
+        summary:
+          "Auditamos cada página actual y entrante en 7 columnas funcionales, separando la intención de compra/producto de los nodos corporativos y de utilidad. Consolidar en 5 ítems principales eliminó la saturación y dio entrada directa a cada nuevo pilar.",
+        specNote: "AUDITORÍA 7 COLS → 5 ÍTEMS",
         images: [
           {
+            alt: "Blueprint interactivo del menú trazando la auditoría de 7 columnas al header de 2 niveles y drawer móvil",
+            caption: "Menu Blueprint — Trazabilidad interactiva de la auditoría legacy al header de 2 niveles y paridad móvil 1:1",
+          },
+          {
             alt: "Diagrama de sitemap categórico en 7 columnas",
-            caption: "01 — Auditoría completa del sitemap reorganizada en 7 columnas categóricas",
+            caption: "Auditoría completa del sitemap en 7 columnas mapeando cada ruta corporativa y de producto",
           },
         ],
       },
       {
         phase: "Sistema Mega-Menú",
-        title: "Exploración Visual Guiada",
-        summary: "Diseñamos un mega-menú modular en grilla que permite escanear servicios, ecosistemas de aliados y herramientas de un vistazo.",
-        specNote: "MEGA-MENÚ MODULAR 12 COLS",
+        title: "Limitar los Desplegables Modulares a 2 Columnas",
+        summary:
+          "En lugar de muros de 4 o 5 columnas de enlaces, estructuré el mega-menú sobre una grilla limitada a 2 columnas de contenido (498px)—combinando listas escaneables con descripciones breves y validación de contraste AA/AAA.",
+        specNote: "MÁX. 2 COLS · 498PX",
         images: [
           {
-            alt: "Especificaciones de medidas y espaciados del mega-menú de dos columnas",
-            caption: "02a — Redlines de la tarjeta del mega-menú de 2 columnas (486px, espaciados 31px / 16px)",
-          },
-          {
-            alt: "Estado hover del menú desplegable en desktop sobre el hero",
-            caption: "02b — Menú desplegable abierto sobre el hero con jerarquía visual clara",
+            alt: "Especificaciones de estados del mega-menú, tarjetas 221x84px y contraste WCAG AA/AAA",
+            caption: "Specs de componentes — Estados default/hover, Grid Module 2×2 y validación de contraste AA/AAA",
           },
         ],
       },
       {
         phase: "Lógica de Interacción",
-        title: "Comportamiento Sticky Adaptativo",
-        summary: "Especificamos un header sticky que adapta su peso visual y contraste al hacer scroll sin obstruir el contenido.",
-        specNote: "ESTADOS REACTIVOS AL SCROLL",
+        title: "Header Sticky Reactivo al Scroll y Separación de Utilidades",
+        summary:
+          "En páginas largas, el usuario no debe volver arriba para cambiar de pilar o iniciar sesión. Especificamos un header de dos niveles que aísla Login/Soporte en una franja de 23px y pasa de #DBF1FA sobre el hero a #F4F2EF sticky compacto al hacer scroll.",
+        specNote: "BARRA 2 NIVELES · STICKY SCROLL",
         images: [
           {
-            alt: "Comportamiento animado de la navegación sticky al hacer scroll en desktop",
-            caption: "03a — Navegación sticky adaptativa manteniendo contraste sobre el contenido",
-          },
-          {
-            alt: "Vista animada de las submarcas y pilares de CJ",
-            caption: "03b — Exploración guiada de submarcas y pilares dentro de la navegación",
+            alt: "Prototipo interactivo de navegación CJ.com con mega-menú desktop, toggle sticky y drawer móvil",
+            caption: "Prototipo Interactivo — Prueba el mega-menú en 2 niveles, la transición sticky y el drawer móvil de 375px",
           },
         ],
       },
       {
         phase: "Paridad Móvil",
-        title: "Arquitectura de Drawer Jerárquico",
-        summary: "Tradujimos el mega-menú desktop a un drawer móvil progresivo manteniendo idéntica jerarquía y escaneabilidad.",
-        specNote: "PARIDAD DESKTOP ↔ MÓVIL",
+        title: "Traducir Mega-Menús Hover a un Drawer Progresivo",
+        summary:
+          "En móvil no podíamos recortar rutas clave. Mapeamos cada grupo del mega-menú desktop 1:1 en un drawer tipo acordeón progresivo—conservando idéntica jerarquía, descripciones de pilares y espaciados 16px/30px en viewports de 375px.",
+        specNote: "PARIDAD 1:1 DESKTOP ↔ MÓVIL",
         images: [
           {
-            alt: "Acordeón del drawer móvil y redlines de padding en Figma",
-            caption: "04a — Estructura en acordeón del drawer móvil y specs de padding (16 / 30 / 30)",
-          },
-          {
-            alt: "iPhone mostrando el drawer móvil de navegación en verde oscuro",
-            caption: "04b — Drawer móvil en contexto con el pilar Platform desplegado",
-          },
-          {
-            alt: "Interacción animada del drawer móvil de navegación",
-            caption: "04c — Interacción progresiva del drawer móvil entre Partnership y Resources",
+            alt: "Redlines de padding del drawer móvil y drawer animado en 375px",
+            caption: "Paridad móvil (375px) — Redlines de espaciado en Figma y drawer progresivo en acción",
           },
         ],
       },
     ],
     decisions: [
       {
-        title: "Barra en dos niveles: utilidades + descubrimiento",
-        rationale: "Mezclar enlaces de login/soporte con descubrimiento de servicios generaba ruido visual.",
-        outcome: "La separación limpia redujo la carga cognitiva inicial al aterrizar.",
+        title: "Barra en dos niveles (utilidades + descubrimiento) vs. fila única mixta",
+        rationale: "Mezclar Login y Soporte junto a las verticales de negocio diluía la conversión principal y saturaba el header de 1440px.",
+        outcome: "Aislamos las utilidades en una franja superior delgada, dejando la barra principal exclusiva para las 5 rutas de descubrimiento.",
       },
       {
-        title: "Mega-menú modular limitado a 2 columnas máximo",
-        rationale: "Los desplegables con demasiadas columnas saturaban al usuario al comparar los nuevos pilares.",
-        outcome: "Limitar la grilla flexible a 2 columnas mantuvo el escaneo rápido e intencional.",
+        title: "Mega-menú de 2 columnas máx. vs. grilla sin límite",
+        rationale: "Los desplegables de 4–5 columnas obligan a un escaneo horizontal lento y abruman al comparar 3 pilares nuevos.",
+        outcome: "Limitar el contenido a 2 columnas con encabezados claros mantuvo la altura compacta y el escaneo por debajo de 2 segundos.",
       },
       {
-        title: "Paridad 1:1 entre Mega-Menú desktop y Drawer móvil",
-        rationale: "En móvil los usuarios necesitaban el mismo acceso a las 3 verticales sin callejones sin salida.",
-        outcome: "El drawer progresivo en acordeón preservó la jerarquía completa en pantallas pequeñas.",
+        title: "Drawer móvil progresivo 1:1 vs. menú móvil recortado",
+        rationale: "Ocultar verticales secundarias en móvil crea callejones sin salida para el tráfico de campañas que llega desde teléfono.",
+        outcome: "El drawer en acordeón replicó el árbol completo de AI de desktop sin perder ninguna ruta.",
       },
     ],
     metrics: [
-      { value: "+3", label: "Nuevas verticales integradas sin saturación", spec: "AI ESCALABLE" },
-      { value: "100%", label: "Paridad de jerarquía entre mega-menú desktop y móvil", spec: "RESPONSIVE" },
-      { value: "3 Meses", label: "De auditoría AI a especificación productiva", spec: "PUBLICADO Q3 2023" },
+      { value: "+3", label: "Nuevos pilares estratégicos integrados en barra de 5 ítems", spec: "7 COLS → 5 RUTAS" },
+      { value: "2 Cols", label: "Límite máximo de columnas evitando saturación del menú", spec: "AI ESCANEABLE" },
+      { value: "100%", label: "Paridad de rutas y jerarquía entre desktop y drawer móvil", spec: "375PX ↔ 1440PX" },
     ],
   },
 

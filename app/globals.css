@@ -8,6 +8,28 @@
 @import "@fontsource-variable/newsreader/index.css";
 @import "@fontsource-variable/newsreader/wght-italic.css";
 
+@font-face {
+  font-family: "Aeonik";
+  src: url("/fonts/cj/Aeonik-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aeonik";
+  src: url("/fonts/cj/Aeonik-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aeonik";
+  src: url("/fonts/cj/Aeonik-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /*
  * IS — Design System Tokens (Refined Blueprint Spec v4.1 — Quiet Architectural Precision)
  */
