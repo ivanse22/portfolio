@@ -70,7 +70,7 @@ export function HomeHero() {
                   <span className="text-[var(--ink-3)]">·</span>
                   <span>{isEs ? "UI Designer en Twilio" : "UI Designer at Twilio"}</span>
                   <span className="text-[var(--ink-3)]">·</span>
-                  <span>{isEs ? "+13 años · Remoto (GMT-5)" : "13+ yrs · Remote (GMT-5)"}</span>
+                  <span>{isEs ? "+13 años en Diseño · Remoto (GMT-5)" : "13+ yrs in Design · Remote (GMT-5)"}</span>
                 </div>
               </Rise>
               <span className="hidden md:inline font-mono text-[11px] text-[var(--ink-3)]">
