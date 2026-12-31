@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/lib/i18n";
+import { getFaviconSpec } from "@/components/layout/DynamicFavicon";
 
 export function BlueprintHUD() {
   const pathname = usePathname();
@@ -39,6 +40,8 @@ export function BlueprintHUD() {
   };
 
   const isEs = locale === "es";
+  const badge = getFaviconSpec(pathname);
+  const isCase = badge.label !== "IS";
 
   const navItems = [
     { href: "/work", label: isEs ? "Proyectos" : "Work" },
@@ -78,8 +81,28 @@ export function BlueprintHUD() {
             href="/"
             className="group flex items-center gap-3 text-sm font-medium tracking-tight"
           >
-            <span className="inline-grid place-items-center w-6 h-6 rounded-[2px] bg-[var(--ink)] text-[var(--bg)] font-mono text-[11px] font-semibold group-hover:bg-[var(--signal)] group-hover:text-white transition-colors">
-              IS
+            <span className="relative inline-grid place-items-center w-7 h-7 rounded-[7px] bg-[#111315] border border-[#2B2E33] text-[#F4F5F2] font-mono text-[11px] font-bold transition-transform duration-200 ease-out group-hover:scale-105">
+              <span
+                key={badge.label}
+                className={`transition-all duration-200 ${
+                  isCase ? "group-hover:opacity-0 group-hover:-translate-y-1" : ""
+                }`}
+              >
+                {badge.label}
+              </span>
+              {isCase && (
+                <span
+                  aria-hidden
+                  className="absolute inset-0 grid place-items-center opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0"
+                >
+                  IS
+                </span>
+              )}
+              <span
+                aria-hidden
+                style={{ backgroundColor: badge.accent }}
+                className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-[#111315] transition-transform duration-200 group-hover:scale-125"
+              />
             </span>
             <span className="text-[var(--ink)] font-semibold">Ivan Sierra</span>
             <span className="hidden sm:inline text-[var(--ink-3)] font-normal">

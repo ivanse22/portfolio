@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { BlueprintHUD } from "@/components/layout/BlueprintHUD";
+import { DynamicFavicon } from "@/components/layout/DynamicFavicon";
 import { CursorLabel } from "@/components/interaction/CursorLabel";
 import { LocaleProvider } from "@/lib/i18n";
 import "./globals.css";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-dvh flex flex-col">
         <LocaleProvider>
+          <DynamicFavicon />
           <BlueprintHUD />
           {children}
           <CursorLabel />
