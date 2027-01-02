@@ -412,11 +412,8 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
         caption: "Evolución: v1 todo púrpura (izquierda) → Versión B editorial Warm Cream con disciplina de acento #4F1CE8 (derecha).",
       },
       {
-        alt: "Fotografía conceptual de diferenciación de marca y collage editorial",
-        placeholder: {
-          title: "Diferenciación de Marca · Collage Fotográfico Editorial",
-          spec: "1672 × 960 · Fotografía conceptual de silla púrpura y escenas reales de recruiters y candidatos",
-        },
+        alt: "Remote Hiring Bootcamp by Torre — key visual original de marca en púrpura y amarillo de alto contraste",
+        caption: "Key visual original de campaña (2022): diferenciación en púrpura y amarillo de alto contraste frente al cliché corporativo de webinars.",
       },
     ],
     steps: [
@@ -453,11 +450,8 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
             caption: "Bento Grid en tonos pastel traduciendo los aprendizajes del bootcamp en bloques escaneables.",
           },
           {
-            alt: "Mockup de estudio en perspectiva Desktop y Mobile",
-            placeholder: {
-              title: "Mockup en Perspectiva Desktop + Mobile",
-              spec: "1672 × 1040 · Composición en ángulo combinando la landing de 1440px con el flujo mobile de 390px",
-            },
+            alt: "Mockup de estudio con navegador Desktop y iPhone superpuesto mostrando la paridad 1440px y 390px de la Versión B",
+            caption: "Profundidad editorial en desktop 1440px combinada con conversión mobile 390px.",
           },
         ],
       },
@@ -490,11 +484,8 @@ const PROJECTS_ES: Record<string, ProjectTranslation> = {
             caption: "Viewport mobile 390px: captura de registro en hero, tracks apilados y tarjeta de agenda en vivo.",
           },
           {
-            alt: "Presentaciones de speakers, badges para LinkedIn y guías PDF del bootcamp",
-            placeholder: {
-              title: "Colateral del Evento · Decks, Badges y Guías PDF",
-              spec: "1672 × 960 · Muestra de 15+ plantillas de slides, credenciales para LinkedIn y workbooks descargables",
-            },
+            alt: "Playbook de Remote Hiring, Speaker Pass de Sofía Mendoza y material de sesiones Keynote",
+            caption: "Colateral autogestionable del evento: playbooks, pases de speakers y tarjetas alineadas a los tokens de la Versión B.",
           },
         ],
       },
