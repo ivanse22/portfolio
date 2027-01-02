@@ -31,27 +31,25 @@ export default function ContactPage() {
           <h1 className="text-[clamp(40px,6.2vw,88px)] font-semibold tracking-[-0.04em] leading-[0.94]">
             {isEs ? (
               <>
-                <Reveal>Listo para tu próximo</Reveal>
-                <Reveal delay={0.06}>
-                  <span className="voice-serif font-normal">sistema de diseño</span> o reto de
-                  producto.
+                <Reveal>
+                  Diseñando <span className="voice-serif font-normal">claridad</span>
                 </Reveal>
+                <Reveal delay={0.06}>para equipos que escalan producto.</Reveal>
               </>
             ) : (
               <>
-                <Reveal>Ready for your next</Reveal>
-                <Reveal delay={0.06}>
-                  <span className="voice-serif font-normal">design system</span> or product
-                  challenge.
+                <Reveal>
+                  Designing <span className="voice-serif font-normal">clarity</span>
                 </Reveal>
+                <Reveal delay={0.06}>for teams shipping at scale.</Reveal>
               </>
             )}
           </h1>
           <Rise delay={0.12}>
             <p className="text-base md:text-lg text-[var(--ink-2)] max-w-[56ch] leading-relaxed">
               {isEs
-                ? "Disponible para roles Senior / Staff UI/UX Designer, Experience Designer y Design Systems con equipos tecnológicos internacionales. Basado en Bogotá (GMT-5), trabajando con fluidez en zonas horarias de EE. UU. y Europa."
-                : "Available for Senior / Staff UI/UX Designer, Experience Designer, and Design Systems roles with international tech teams. Based in Bogotá (GMT-5), working seamlessly across US and European time zones."}
+                ? "+13 años conectando UX research, arquitectura de información y sistemas UI en producción. Disponible para roles Senior / Staff de Product Design y Design Systems a nivel global (GMT-5)."
+                : "13+ years bridging UX research, information architecture, and production UI systems. Available for Senior / Staff Product Design and Design Systems roles worldwide (GMT-5)."}
             </p>
           </Rise>
 
